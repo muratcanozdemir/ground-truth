@@ -13,3 +13,7 @@
 .demo .numbers dd { margin: 0; font-size: 1.1em; }
 .demo select { min-height: 2em; }
 .demo canvas.tall { height: 22em; }
+.demo canvas.sketch { height: 17em; }
+.demo canvas.spectrum { height: 12em; }
+.demo canvas.field { cursor: crosshair; }
+.demo canvas.shake { height: 7em; }

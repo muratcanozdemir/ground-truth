@@ -17,7 +17,8 @@ export function format(value, unit) {
     return `${digits} × 10${[...power].map((d) => "⁰¹²³⁴⁵⁶⁷⁸⁹"[d]).join("")} ${unit}`;
   }
   const prefixes = { "-3": "m", 0: "", 3: "k", 6: "M", 9: "G", 12: "T" };
-  const power = Math.max(-3, Math.min(12, 3 * Math.floor(Math.log10(Math.abs(value)) / 3)));
+  // Nobody says millihertz about ground.
+  const power = Math.max(unit === "Hz" ? 0 : -3, Math.min(12, 3 * Math.floor(Math.log10(Math.abs(value)) / 3)));
   return `${Number((value / 10 ** power).toPrecision(3))} ${prefixes[power]}${unit}`;
 }
 
