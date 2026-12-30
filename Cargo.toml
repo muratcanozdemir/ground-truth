@@ -1,0 +1,16 @@
+[workspace]
+resolver = "3"
+members = ["crates/mech", "crates/web"]
+
+[workspace.package]
+edition = "2024"
+license = "MIT"
+
+[workspace.lints.rust]
+unsafe_op_in_unsafe_fn = "deny"
+
+[profile.release]
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

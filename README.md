@@ -1,0 +1,38 @@
+# Ground Truth
+
+The mechanics shared by what we build and the Earth, one mechanism at a time, each at two sizes,
+with demos that run in the browser. The solvers are written from scratch in Rust.
+
+**Read and play:** <https://muratcanozdemir.github.io/ground-truth/>
+
+## Chapters
+
+| Chapter | Built scale and Earth scale |
+|---|---|
+| [Bending on a foundation](https://muratcanozdemir.github.io/ground-truth/01-bending.html) | a ground slab on sand, and an ocean plate under a ridge |
+
+For understanding, not for design.
+
+## Layout
+
+- `doc/`: the book (mdBook), and the demos' scripts in `doc/demo/`
+- `crates/mech`: the solvers; `crates/web`: what the browser calls
+- `scripts/`: the build and the checks
+
+## Build
+
+Needs Rust (the toolchain file picks the version), mdBook, mdbook-katex, Node 22 or later and
+Google Chrome for the browser check.
+
+```sh
+cargo test                        # the solvers, against exact and published solutions
+scripts/build.sh                  # the book and the wasm module, into book/
+node scripts/test_wasm.mjs        # wasm against native
+node scripts/check_demos.mjs      # drives every demo in headless Chrome
+node scripts/check_readme.mjs     # the README lists every chapter
+python3 -m http.server -d book    # then open http://localhost:8000
+```
+
+## Licence
+
+Code: [MIT](LICENSE). Book text: [CC BY 4.0](LICENSE-book).

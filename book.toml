@@ -1,0 +1,14 @@
+[book]
+title = "Ground Truth"
+description = "The mechanics shared by what we build and the Earth"
+authors = ["Murat Can Ozdemir"]
+language = "en"
+src = "doc"
+
+[preprocessor.katex]
+
+[output.html]
+no-section-label = true
+site-url = "/ground-truth/"
+git-repository-url = "https://github.com/muratcanozdemir/ground-truth"
+edit-url-template = "https://github.com/muratcanozdemir/ground-truth/edit/main/{path}"

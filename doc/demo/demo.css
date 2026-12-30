@@ -1,0 +1,15 @@
+.demo { border: 1px solid var(--table-border-color); border-radius: 6px; padding: 1em; margin: 1em 0; }
+.demo canvas { display: block; width: 100%; }
+.demo canvas.section { height: 18em; touch-action: pan-y; cursor: ew-resize; }
+.demo canvas.plot { height: 7em; }
+.demo button { min-height: 2.5em; padding: 0 1em; margin: 0 0.5em 0.5em 0; }
+.demo button[aria-pressed="true"] { font-weight: bold; outline: 2px solid var(--links); }
+.demo fieldset { border: 1px solid var(--table-border-color); margin: 0 0 0.5em; min-width: 0; }
+.demo label { display: inline-block; margin: 0 1em 0.5em 0; }
+.demo input[type=range] { vertical-align: middle; }
+.demo .numbers { display: grid; grid-template-columns: repeat(auto-fill, minmax(12em, 1fr)); gap: 0.5em; }
+.demo .numbers div { border: 1px solid var(--table-border-color); border-radius: 4px; padding: 0.4em 0.6em; }
+.demo .numbers dt { font-size: 0.8em; font-weight: normal; }
+.demo .numbers dd { margin: 0; font-size: 1.1em; }
+.demo select { min-height: 2em; }
+.demo canvas.tall { height: 22em; }
