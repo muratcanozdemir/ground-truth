@@ -33,7 +33,7 @@ Numbers on the map. A link means the chapter is written.
 | 11 | [Santorini and Amorgos](20-santorini.md) | How is magma moving told from a fault slipping? |
 | 12 | [Samos and İzmir](12-izmir.md) | Why was Bayraklı hit so hard from far away? |
 | 13 | [The Gediz and Menderes valleys](21-grabens.md) | How does stretching make them? |
-| 14 | The south-west corner | How does a sinking sea floor give way to stretching land? |
+| 14 | [The south-west corner](22-southwest.md) | How does a sinking sea floor give way to stretching land? |
 | 15 | Gediz, Simav, Sındırgı | Faults, fluids or both? |
 
 After these come Van and Central Anatolia, and then the world: the San Andreas, the Himalaya,
