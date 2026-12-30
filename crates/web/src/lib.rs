@@ -3,6 +3,7 @@
 use std::cell::RefCell;
 
 use mech::beam::{Load, Plate, solve};
+use mech::diffusion::{consolidate, inject, spread};
 use mech::failure::{Slope, Strength, critical, limits};
 use mech::slider::{Slider, run};
 use mech::waves::{DEEP, Field, Layer, WIDE, amplification, profile};
@@ -191,5 +192,30 @@ pub extern "C" fn stick(
         to.extend([critical, n as f64, interval, slip]);
         to.extend(history.friction);
         to.extend(history.speed);
+    })
+}
+
+/// A loaded clay layer at 121 times: `[times.., settled.., profiles (121 × 101)..]`.
+#[unsafe(no_mangle)]
+pub extern "C" fn consolidation(both: u32, ramp: f64) -> *const f64 {
+    let times = spread(1e-3, 3.0, 121);
+    let out = consolidate(both != 0, ramp, &times);
+    answer(|to| {
+        to.extend(times);
+        to.extend(out.settled);
+        to.extend(out.profiles.concat());
+    })
+}
+
+/// Pressure spreading from a well, at 121 times:
+/// `[times.., at the fault.., profiles (121 × 401)..]`.
+#[unsafe(no_mangle)]
+pub extern "C" fn injection() -> *const f64 {
+    let times = spread(0.02, 50.0, 121);
+    let (profiles, there) = inject(&times);
+    answer(|to| {
+        to.extend(times);
+        to.extend(there);
+        to.extend(profiles.concat());
     })
 }
