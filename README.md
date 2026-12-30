@@ -11,6 +11,7 @@ with demos that run in the browser. The solvers are written from scratch in Rust
 |---|---|
 | [Bending on a foundation](https://muratcanozdemir.github.io/ground-truth/01-bending.html) | a ground slab on sand, and an ocean plate under a ridge |
 | [Waves and resonance](https://muratcanozdemir.github.io/ground-truth/02-waves.html) | a building on soft soil, and a sedimentary basin in an earthquake |
+| [Friction and failure](https://muratcanozdemir.github.io/ground-truth/03-failure.html) | a retaining wall and a slope, and the faults of the crust |
 
 For understanding, not for design.
 
