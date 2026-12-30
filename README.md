@@ -24,6 +24,7 @@ with demos that run in the browser. The solvers are written from scratch in Rust
 | [Samos and İzmir: far away, and hit hard](https://muratcanozdemir.github.io/ground-truth/12-izmir.html) | the soft ground under Bayraklı in 2020, and the wave that came ashore at Sığacık |
 | [1939 to 1999: the march west](https://muratcanozdemir.github.io/ground-truth/13-march.html) | eight North Anatolian earthquakes, and the stress each passed to the next |
 | [The Marmara gap](https://muratcanozdemir.github.io/ground-truth/14-marmara.html) | what the fault south of İstanbul owes, and why a magnitude 6.2 did not pay it |
+| [Karlıova and Yedisu: where the faults meet](https://muratcanozdemir.github.io/ground-truth/15-karliova.html) | the corner where Turkey's two great faults meet, and a gap whose history is disputed |
 
 For understanding, not for design.
 
