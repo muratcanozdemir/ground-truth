@@ -15,6 +15,7 @@ use mech::fault::{creeping, cycle};
 use mech::fold;
 use mech::march;
 use mech::slider::{Slider, run};
+use mech::trigger;
 use mech::tsunami::crossing;
 use mech::waves::{DEEP, Field, Layer, WIDE, amplification, profile};
 use mech::wedge::{PUSH, Sandbox, Wedge, surface_slope};
@@ -494,5 +495,26 @@ pub extern "C" fn fit_block() -> *const f64 {
         for s in &stations {
             to.extend(block::velocity(fit.turn, s.lat, s.lon));
         }
+    })
+}
+
+/// Water pressure spreading from a source (see `mech::trigger`): `[front m, (rise at 0..=200 of
+/// `reach` m).., (front at 0..=200 of `seconds`)..]`.
+#[unsafe(no_mangle)]
+pub extern "C" fn pressure_front(
+    source: f64,
+    needed: f64,
+    seconds: f64,
+    d: f64,
+    reach: f64,
+) -> *const f64 {
+    answer(|to| {
+        to.push(trigger::front(source, needed, seconds, d));
+        to.extend(
+            (0..=200).map(|i| trigger::rise(source, reach * f64::from(i) / 200.0, seconds, d)),
+        );
+        to.extend(
+            (0..=200).map(|i| trigger::front(source, needed, seconds * f64::from(i) / 200.0, d)),
+        );
     })
 }

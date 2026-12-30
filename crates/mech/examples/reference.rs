@@ -13,6 +13,7 @@ use mech::fault::{creeping, cycle};
 use mech::fold::fold;
 use mech::march;
 use mech::slider::{Slider, run};
+use mech::trigger;
 use mech::tsunami::crossing;
 use mech::waves::{Field, Layer, amplification};
 use mech::wedge::{PUSH, Sandbox};
@@ -170,6 +171,13 @@ fn main() {
             let [a, b, c] = block::pole(f.turn);
             vec![f.misfit, a, b, c]
         }),
+        (
+            "trigger",
+            vec![
+                trigger::front(5.0, 0.3, 1e8, 0.5),
+                trigger::rise(5.0, 4000.0, 1e8, 0.5),
+            ],
+        ),
         ("budget", {
             let b = budget(100.0, 15.0, 20.0, 150.0, 0.8);
             vec![b.slip, b.moment, b.magnitude]

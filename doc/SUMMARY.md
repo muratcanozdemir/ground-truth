@@ -29,3 +29,4 @@
 - [The Gediz and Menderes valleys](21-grabens.md)
 - [The south-west corner](22-southwest.md)
 - [All of Anatolia: pushed and pulled](23-anatolia.md)
+- [Gediz, Simav, Sındırgı: faults, fluids or both?](24-inland.md)
