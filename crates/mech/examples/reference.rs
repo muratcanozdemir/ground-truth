@@ -1,6 +1,7 @@
 //! Prints a solution from each solver, one number a line, for `scripts/test_wasm.mjs` to hold the wasm build against.
 
 use mech::beam::{Load, Plate, solve};
+use mech::diffusion::{consolidate, inject, spread};
 use mech::failure::{Slope, Strength, critical};
 use mech::slider::{Slider, run};
 use mech::waves::{Field, Layer, amplification};
@@ -72,6 +73,14 @@ fn stick() -> Vec<f64> {
     run(&slider, 1600.0, 800).friction
 }
 
+fn clay() -> Vec<f64> {
+    consolidate(false, 0.2, &spread(1e-3, 3.0, 121)).settled
+}
+
+fn well() -> Vec<f64> {
+    inject(&spread(0.02, 50.0, 121)).1
+}
+
 fn main() {
     let cases = [
         ("beam", beam()),
@@ -79,6 +88,8 @@ fn main() {
         ("field", field()),
         ("slope", slope()),
         ("stick", stick()),
+        ("clay", clay()),
+        ("well", well()),
     ];
     for (name, values) in cases {
         for v in values {

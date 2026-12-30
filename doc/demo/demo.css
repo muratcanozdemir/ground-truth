@@ -22,3 +22,6 @@
 .demo canvas.slope { height: 20em; }
 .demo canvas.force, .demo canvas.speed { height: 9em; }
 .demo.stick-demo canvas.sketch { height: 7em; }
+.demo canvas.ground { height: 17em; }
+.demo canvas.curve { height: 9em; }
+.demo canvas.line { height: 15em; }
