@@ -34,6 +34,7 @@ with demos that run in the browser. The solvers are written from scratch in Rust
 | [The south-west corner](https://muratcanozdemir.github.io/ground-truth/22-southwest.html) | Burdur, Fethiye, Dinar and Kos: where a sinking sea floor gives way to stretching land |
 | [All of Anatolia: pushed and pulled](https://muratcanozdemir.github.io/ground-truth/23-anatolia.html) | measured GPS velocities, and which parts of Turkey and the Aegean move as one piece |
 | [Gediz, Simav, Sındırgı: faults, fluids or both?](https://muratcanozdemir.github.io/ground-truth/24-inland.html) | inland clusters, and how water pressure spreads to distant faults |
+| [Van and Central Anatolia](https://muratcanozdemir.github.io/ground-truth/25-van-central.html) | a buried thrust in the east, and slow faults in the middle |
 
 For understanding, not for design.
 
