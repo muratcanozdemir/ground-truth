@@ -2,7 +2,7 @@
 
 Put a precise GPS receiver on bedrock, leave it for years, and you can watch the country move.
 With Europe held still, Ankara drifts west about 2 cm a year and Crete slides south-west faster
-still. Every fault in the last thirteen chapters is where those motions disagree.
+still. Every fault in this part of the book is where those motions disagree.
 
 <link rel="stylesheet" href="demo/demo.css">
 <script type="module" src="demo/blocks.js"></script>

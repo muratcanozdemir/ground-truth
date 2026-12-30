@@ -16,7 +16,7 @@ squeezed westwards and stretched.
 
 ## The places
 
-Numbers on the map. A link means the chapter is written.
+Numbers on the map.
 
 | | Where | The question |
 |---|---|---|
@@ -24,9 +24,9 @@ Numbers on the map. A link means the chapter is written.
 | 2 | [Erzincan to İzmit, 1939 to 1999](13-march.md) | Why did large earthquakes move mostly westward? |
 | 3 | [The Marmara Sea](14-marmara.md) | What can be said about the part near Istanbul that has not broken? |
 | 4 | [Karlıova and Yedisu](15-karliova.md) | What happens where the two great faults meet? |
-| 5 | [[Kahramanmaraş, 2023](16-kahramanmaras.md)](16-kahramanmaras.md) | How did rupture jump between segments, and why did a second fault break? |
+| 5 | [Kahramanmaraş, 2023](16-kahramanmaras.md) | How did rupture jump between segments, and why did a second fault break? |
 | 6 | [Antakya and the Amik basin](11-antakya.md) | Why was the shaking in Hatay so destructive? |
-| 7 | [[The Dead Sea and Cyprus junction](17-dead-sea.md)](17-dead-sea.md) | What does the historical record say about Hatay's faults? |
+| 7 | [The Dead Sea and Cyprus junction](17-dead-sea.md) | What does the historical record say about Hatay's faults? |
 | 8 | [Elazığ and the gaps](18-elazig.md) | Which segments were loaded, and which relieved? |
 | 9 | [All of Anatolia](23-anatolia.md) | How do the pushing and the pulling fit together? |
 | 10 | [Crete, 365 and 1303](19-crete.md) | Which fault lifted the island by metres? |
@@ -36,5 +36,8 @@ Numbers on the map. A link means the chapter is written.
 | 14 | [The south-west corner](22-southwest.md) | How does a sinking sea floor give way to stretching land? |
 | 15 | [Gediz, Simav, Sındırgı](24-inland.md) | Faults, fluids or both? |
 
-After these come Van and Central Anatolia, and then the world: the San Andreas, the Himalaya,
-Japan in 2011, and earthquakes set off by people.
+## Beyond the map
+
+In the rest of Turkey: [Van and Central Anatolia](25-van-central.md). Elsewhere, for comparison:
+[the San Andreas Fault](26-san-andreas.md), [the Himalaya](27-himalaya.md), [Japan in
+2011](28-japan.md), and [earthquakes people set off](29-induced.md).

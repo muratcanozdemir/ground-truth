@@ -20,19 +20,19 @@ with demos that run in the browser. The solvers are written from scratch in Rust
 | [What carries across](https://muratcanozdemir.github.io/ground-truth/09-across-scales.html) | what survives a change of size, and what does not |
 | [Where the ground breaks](https://muratcanozdemir.github.io/ground-truth/fault-lines.html) | a map of Turkey and the Aegean, and the places the Fault lines part visits |
 | [İsmetpaşa: a fault that creeps](https://muratcanozdemir.github.io/ground-truth/10-ismetpasa.html) | a wall bent by the North Anatolian Fault, and the column of patches behind it |
-| [Antakya: the ground under the city](https://muratcanozdemir.github.io/ground-truth/11-antakya.html) | seven instruments in one city in 2023, and what layers of soft ground can explain |
-| [Samos and İzmir: far away, and hit hard](https://muratcanozdemir.github.io/ground-truth/12-izmir.html) | the soft ground under Bayraklı in 2020, and the wave that came ashore at Sığacık |
 | [1939 to 1999: the march west](https://muratcanozdemir.github.io/ground-truth/13-march.html) | eight North Anatolian earthquakes, and the stress each passed to the next |
 | [The Marmara gap](https://muratcanozdemir.github.io/ground-truth/14-marmara.html) | what the fault south of İstanbul owes, and why a magnitude 6.2 did not pay it |
 | [Karlıova and Yedisu: where the faults meet](https://muratcanozdemir.github.io/ground-truth/15-karliova.html) | the corner where Turkey's two great faults meet, and a gap whose history is disputed |
 | [6 February 2023: two great earthquakes](https://muratcanozdemir.github.io/ground-truth/16-kahramanmaras.html) | how the East Anatolian rupture outran its own shear waves, and why the second quake is harder to explain |
+| [Antakya: the ground under the city](https://muratcanozdemir.github.io/ground-truth/11-antakya.html) | seven instruments in one city in 2023, and what layers of soft ground can explain |
 | [The Dead Sea and Cyprus junction](https://muratcanozdemir.github.io/ground-truth/17-dead-sea.html) | two thousand years of written earthquakes around Antakya, and the stretches that have been silent |
 | [Elazığ 2020 and the gaps that remain](https://muratcanozdemir.github.io/ground-truth/18-elazig.html) | which stretches of the East Anatolian Fault the 2020 and 2023 earthquakes loaded |
+| [All of Anatolia: pushed and pulled](https://muratcanozdemir.github.io/ground-truth/23-anatolia.html) | measured GPS velocities, and which parts of Turkey and the Aegean move as one piece |
 | [Crete, 365 and 1303: which fault lifted an island?](https://muratcanozdemir.github.io/ground-truth/19-crete.html) | nine metres of uplift, three candidate faults, and what each would do to the surface |
 | [Santorini and Amorgos: magma or fault?](https://muratcanozdemir.github.io/ground-truth/20-santorini.html) | what a dike and a normal fault each do to the surface, and why 2025 was not 1956 |
+| [Samos and İzmir: far away, and hit hard](https://muratcanozdemir.github.io/ground-truth/12-izmir.html) | the soft ground under Bayraklı in 2020, and the wave that came ashore at Sığacık |
 | [The Gediz and Menderes valleys](https://muratcanozdemir.github.io/ground-truth/21-grabens.html) | how stretching makes western Turkey's long flat valleys, one earthquake at a time |
 | [The south-west corner](https://muratcanozdemir.github.io/ground-truth/22-southwest.html) | Burdur, Fethiye, Dinar and Kos: where a sinking sea floor gives way to stretching land |
-| [All of Anatolia: pushed and pulled](https://muratcanozdemir.github.io/ground-truth/23-anatolia.html) | measured GPS velocities, and which parts of Turkey and the Aegean move as one piece |
 | [Gediz, Simav, Sındırgı: faults, fluids or both?](https://muratcanozdemir.github.io/ground-truth/24-inland.html) | inland clusters, and how water pressure spreads to distant faults |
 | [Van and Central Anatolia](https://muratcanozdemir.github.io/ground-truth/25-van-central.html) | a buried thrust in the east, and slow faults in the middle |
 | [The San Andreas Fault](https://muratcanozdemir.github.io/ground-truth/26-san-andreas.html) | California's creeping, broken and silent stretches, beside Turkey's |
