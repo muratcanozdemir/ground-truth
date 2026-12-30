@@ -3,6 +3,7 @@
 use std::cell::RefCell;
 
 use mech::beam::{Load, Plate, solve};
+use mech::block;
 use mech::budget::budget;
 use mech::convect::Convection;
 use mech::creep::Burgers;
@@ -23,6 +24,20 @@ thread_local! {
     static FIELD: RefCell<Option<Field>> = const { RefCell::new(None) };
     static MANTLE: RefCell<Option<Convection>> = const { RefCell::new(None) };
     static SAND: RefCell<Option<Sandbox>> = const { RefCell::new(None) };
+}
+
+thread_local! {
+    static IN: std::cell::RefCell<Vec<f64>> = const { std::cell::RefCell::new(Vec::new()) };
+}
+
+/// Room for `length` numbers from the page, and its address, for the calls that take a list.
+#[unsafe(no_mangle)]
+pub extern "C" fn input(length: usize) -> *mut f64 {
+    IN.with_borrow_mut(|v| {
+        v.clear();
+        v.resize(length, 0.0);
+        v.as_mut_ptr()
+    })
 }
 
 /// Replaces what the last call left, and returns the address of the new numbers.
@@ -452,6 +467,32 @@ pub extern "C" fn dip_surface(
     answer(|to| {
         for i in 0..241 {
             to.extend(fault.surface(half * (i as f64 / 120.0 - 1.0)));
+        }
+    })
+}
+
+/// Fits a rigid turning to the stations written at `input`, as `lat, lon, east, north` each (see
+/// `mech::block`): `[misfit, pole lat, pole lon, degrees/Myr, (east, north fitted)..]`.
+#[unsafe(no_mangle)]
+pub extern "C" fn fit_block() -> *const f64 {
+    let stations: Vec<_> = IN.with_borrow(|v| {
+        v.as_chunks::<4>()
+            .0
+            .iter()
+            .map(|&[lat, lon, east, north]| block::Station {
+                lat,
+                lon,
+                east,
+                north,
+            })
+            .collect()
+    });
+    let fit = block::fit(&stations);
+    answer(|to| {
+        to.push(fit.misfit);
+        to.extend(block::pole(fit.turn));
+        for s in &stations {
+            to.extend(block::velocity(fit.turn, s.lat, s.lon));
         }
     })
 }

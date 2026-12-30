@@ -32,6 +32,7 @@ with demos that run in the browser. The solvers are written from scratch in Rust
 | [Santorini and Amorgos: magma or fault?](https://muratcanozdemir.github.io/ground-truth/20-santorini.html) | what a dike and a normal fault each do to the surface, and why 2025 was not 1956 |
 | [The Gediz and Menderes valleys](https://muratcanozdemir.github.io/ground-truth/21-grabens.html) | how stretching makes western Turkey's long flat valleys, one earthquake at a time |
 | [The south-west corner](https://muratcanozdemir.github.io/ground-truth/22-southwest.html) | Burdur, Fethiye, Dinar and Kos: where a sinking sea floor gives way to stretching land |
+| [All of Anatolia: pushed and pulled](https://muratcanozdemir.github.io/ground-truth/23-anatolia.html) | measured GPS velocities, and which parts of Turkey and the Aegean move as one piece |
 
 For understanding, not for design.
 
