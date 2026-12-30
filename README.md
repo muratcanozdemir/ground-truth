@@ -17,6 +17,7 @@ with demos that run in the browser. The solvers are written from scratch in Rust
 | [Folding](https://muratcanozdemir.github.io/ground-truth/06-folding.html) | the wrinkling skin of a sandwich panel, and folded layers of rock |
 | [Wedges](https://muratcanozdemir.github.io/ground-truth/07-wedges.html) | sand pushed in a box, and the thrust belts of mountains |
 | [Slow flow](https://muratcanozdemir.github.io/ground-truth/08-slow-flow.html) | creeping concrete, and convection in the mantle |
+| [What carries across](https://muratcanozdemir.github.io/ground-truth/09-across-scales.html) | what survives a change of size, and what does not |
 
 For understanding, not for design.
 

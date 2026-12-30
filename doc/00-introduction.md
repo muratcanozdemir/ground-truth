@@ -21,6 +21,8 @@ laws. What differs is how it *answers*: its **constitutive law**. The book is di
 | answers late | [Pore water](05-pore-water.md), [Folding](06-folding.md) |
 | keeps deforming under load | [Slow flow](08-slow-flow.md) |
 
+The last chapter asks [what carries across](09-across-scales.md) from one size to another.
+
 ## What it is not
 
 It is a book for understanding, **not for design**. The models are deliberately small, and each
