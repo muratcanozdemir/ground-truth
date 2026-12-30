@@ -27,8 +27,9 @@ const chrome = spawn(
   process.env.CHROME ?? "google-chrome",
   ["--headless=new", "--remote-debugging-port=0", `--user-data-dir=${profile}`, "--mute-audio", "--force-device-scale-factor=1",
     "--no-first-run", "--window-size=1200,2000", "about:blank"],
-  // Its own process group, so that its helper processes can be stopped with it.
-  { stdio: "ignore", detached: true },
+  // Its own process group, so that its helper processes can be stopped with it. Chrome leaves
+  // files in the temporary directory, so give it the profile, which is removed afterwards.
+  { stdio: "ignore", detached: true, env: { ...process.env, TMPDIR: profile } },
 );
 const exited = new Promise((done) => chrome.on("exit", done));
 
