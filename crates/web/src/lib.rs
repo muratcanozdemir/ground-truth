@@ -3,6 +3,7 @@
 use std::cell::RefCell;
 
 use mech::beam::{Load, Plate, solve};
+use mech::failure::{Slope, Strength, critical, limits};
 use mech::waves::{DEEP, Field, Layer, WIDE, amplification, profile};
 
 thread_local! {
@@ -119,5 +120,35 @@ pub extern "C" fn field_step(steps: u32) -> *const f64 {
             out.extend(&field.now);
             out.extend(&field.shaking);
         })
+    })
+}
+
+/// Where level ground fails, sideways: `[active, passive, active dip, passive dip]`.
+#[unsafe(no_mangle)]
+pub extern "C" fn rankine(cohesion: f64, friction: f64, vertical: f64) -> *const f64 {
+    let out = limits(Strength { cohesion, friction }, vertical);
+    answer(|to| to.extend([out.active, out.passive, out.active_dip, out.passive_dip]))
+}
+
+/// The worst slip circle of a slope: `[safety, x, y, radius, from, to]`. All zero if none is found.
+#[unsafe(no_mangle)]
+pub extern "C" fn slope(
+    height: f64,
+    angle: f64,
+    cohesion: f64,
+    friction: f64,
+    weight: f64,
+    pore_ratio: f64,
+) -> *const f64 {
+    let found = critical(&Slope {
+        height,
+        angle,
+        strength: Strength { cohesion, friction },
+        weight,
+        pore_ratio,
+    });
+    answer(|to| match found {
+        Some(c) => to.extend([c.safety, c.x, c.y, c.radius, c.from, c.to]),
+        None => to.extend([0.0; 6]),
     })
 }

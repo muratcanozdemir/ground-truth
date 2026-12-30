@@ -1,6 +1,7 @@
 //! Prints a solution from each solver, one number a line, for `scripts/test_wasm.mjs` to hold the wasm build against.
 
 use mech::beam::{Load, Plate, solve};
+use mech::failure::{Slope, Strength, critical};
 use mech::waves::{Field, Layer, amplification};
 
 fn beam() -> Vec<f64> {
@@ -42,8 +43,28 @@ fn field() -> Vec<f64> {
     field.now
 }
 
+fn slope() -> Vec<f64> {
+    let found = critical(&Slope {
+        height: 10.0,
+        angle: 0.5,
+        strength: Strength {
+            cohesion: 3e3,
+            friction: 0.35,
+        },
+        weight: 20e3,
+        pore_ratio: 0.1,
+    })
+    .expect("a slip circle");
+    vec![found.safety, found.x, found.y, found.radius]
+}
+
 fn main() {
-    let cases = [("beam", beam()), ("site", site()), ("field", field())];
+    let cases = [
+        ("beam", beam()),
+        ("site", site()),
+        ("field", field()),
+        ("slope", slope()),
+    ];
     for (name, values) in cases {
         for v in values {
             println!("{name} {v:e}");

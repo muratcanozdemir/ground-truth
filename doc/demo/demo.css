@@ -17,3 +17,6 @@
 .demo canvas.spectrum { height: 12em; }
 .demo canvas.field { cursor: crosshair; }
 .demo canvas.shake { height: 7em; }
+.demo canvas.mohr { height: 14em; }
+.demo canvas.block { height: 13em; }
+.demo canvas.slope { height: 20em; }
