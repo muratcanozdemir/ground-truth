@@ -3,5 +3,6 @@
 pub mod beam;
 pub mod diffusion;
 pub mod failure;
+pub mod fold;
 pub mod slider;
 pub mod waves;

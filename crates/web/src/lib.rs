@@ -5,6 +5,7 @@ use std::cell::RefCell;
 use mech::beam::{Load, Plate, solve};
 use mech::diffusion::{consolidate, inject, spread};
 use mech::failure::{Slope, Strength, critical, limits};
+use mech::fold;
 use mech::slider::{Slider, run};
 use mech::waves::{DEEP, Field, Layer, WIDE, amplification, profile};
 
@@ -218,4 +219,31 @@ pub extern "C" fn injection() -> *const f64 {
         to.extend(there);
         to.extend(profiles.concat());
     })
+}
+
+/// A squeezed viscous layer: `[dominant wavelength, deflection (600)..]`, in thicknesses.
+#[unsafe(no_mangle)]
+pub extern "C" fn folded(ratio: f64, sides: f64, strain: f64, seed: u32) -> *const f64 {
+    answer(|to| {
+        to.push(fold::wavelength(ratio, sides));
+        to.extend(fold::fold(ratio, sides, strain, seed.into()));
+    })
+}
+
+/// An elastic layer: `[wavelength, critical strain, wrinkle height]`, in thicknesses.
+#[unsafe(no_mangle)]
+pub extern "C" fn wrinkled(ratio: f64, sides: f64, strain: f64) -> *const f64 {
+    answer(|to| {
+        to.extend([
+            fold::wavelength(ratio, sides),
+            fold::critical_strain(ratio, sides),
+            fold::wrinkle_height(ratio, sides, strain),
+        ])
+    })
+}
+
+/// Growth of a viscous ripple per unit squeeze, at wavenumber `k` times the thickness.
+#[unsafe(no_mangle)]
+pub extern "C" fn fold_growth(ratio: f64, sides: f64, k: f64) -> f64 {
+    fold::growth(ratio, sides, k)
 }

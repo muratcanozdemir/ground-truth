@@ -34,6 +34,7 @@ const cases = {
   stick: () => read(wasm.stick(0.01, 0.015, 1e-5, 5e6, 0.5, 1e-6, 1.25e7, 1600), native.stick.length, 4),
   clay: () => read(wasm.consolidation(0, 0.2), native.clay.length, 121),
   well: () => read(wasm.injection(), native.well.length, 121),
+  fold: () => read(wasm.folded(200, 2, 0.12, 7), native.fold.length, 1),
 };
 assert.deepEqual(Object.keys(native), Object.keys(cases), "a solver is missing a case");
 for (const [name, run] of Object.entries(cases)) {
