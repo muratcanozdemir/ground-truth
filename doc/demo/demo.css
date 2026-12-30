@@ -30,3 +30,5 @@
 .demo .warning { color: #d1495b; font-weight: bold; }
 .demo canvas.sand { height: 13em; }
 .demo canvas.taper { height: 13em; }
+.demo canvas.creep { height: 14em; }
+.demo canvas.convect { height: 22em; }

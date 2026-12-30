@@ -41,6 +41,12 @@ const cases = {
     // x and y of each grain, out of x, y, radius and layer.
     return read(at, 2 * native.sand.length, 2).filter((_, i) => i % 4 < 2);
   },
+  mantle: () => {
+    wasm.convect_start(1e4);
+    const at = wasm.convect_step(100);
+    return read(at, native.mantle.length, 4);
+  },
+  creep: () => read(wasm.creep(8, 1.5, 0.7, 3, 6), native.creep.length),
 };
 assert.deepEqual(Object.keys(native), Object.keys(cases), "a solver is missing a case");
 for (const [name, run] of Object.entries(cases)) {

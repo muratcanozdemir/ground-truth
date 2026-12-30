@@ -1,6 +1,8 @@
 //! Solvers for the book's demos.
 
 pub mod beam;
+pub mod convect;
+pub mod creep;
 pub mod diffusion;
 pub mod failure;
 pub mod fold;
