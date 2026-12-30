@@ -23,7 +23,7 @@ Numbers on the map. A link means the chapter is written.
 | 1 | [İsmetpaşa](10-ismetpasa.md) | Why does one stretch creep while others lock and break? |
 | 2 | [Erzincan to İzmit, 1939 to 1999](13-march.md) | Why did large earthquakes move mostly westward? |
 | 3 | [The Marmara Sea](14-marmara.md) | What can be said about the part near Istanbul that has not broken? |
-| 4 | Karlıova and Yedisu | What happens where the two great faults meet? |
+| 4 | [Karlıova and Yedisu](15-karliova.md) | What happens where the two great faults meet? |
 | 5 | Kahramanmaraş, 2023 | How did rupture jump between segments, and why did a second fault break? |
 | 6 | [Antakya and the Amik basin](11-antakya.md) | Why was the shaking in Hatay so destructive? |
 | 7 | The Dead Sea and Cyprus junction | What does the historical record say about Hatay's faults? |

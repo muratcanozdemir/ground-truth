@@ -20,3 +20,4 @@
 - [Samos and İzmir: far away, and hit hard](12-izmir.md)
 - [1939 to 1999: the march west](13-march.md)
 - [The Marmara gap](14-marmara.md)
+- [Karlıova and Yedisu: where the faults meet](15-karliova.md)
