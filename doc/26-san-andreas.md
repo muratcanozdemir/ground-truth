@@ -10,7 +10,7 @@ do. Parts creep, parts repeat, and parts are silent.
 
 <div class="demo map-demo" data-region="california" data-bounds="-125,32.3,-113.5,41.8" data-since="1900" data-until="2100" data-marks='[[-122.42, 37.77, "San Francisco", "left"], [-118.24, 34.05, "Los Angeles", "below"], [-120.43, 35.9, "Parkfield", "right"], [-119.8, 35.2, "Carrizo", "left"]]' aria-label="California: active faults and earthquakes">
 <div class="map"></div>
-<p class="key"><span class="dot"></span> magnitude 6 and over, all since 1900 · <span class="dot past"></span> other years since 1900 · lines: active faults (GEM, CC BY-SA 4.0).</p>
+<p class="key"><span class="dot"></span> magnitude 5.5 and over, all since 1900 · <span class="dot past"></span> other years since 1900 · lines: active faults (GEM, CC BY-SA 4.0).</p>
 <p class="said" aria-live="polite"></p>
 </div>
 

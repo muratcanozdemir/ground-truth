@@ -2,7 +2,7 @@
 
 Away from the famous faults, inland western Turkey keeps having earthquakes in clusters. Gediz in
 1970 killed over a thousand people, many in the fires that followed. Simav shook in 2011. In 2025
-Sındırgı had two shocks of about magnitude 6, eleven weeks apart, among thousands of small ones.
+Sındırgı had two shocks of about magnitude 6, eleven weeks apart, among more than a thousand small ones.
 This is also a land of **hot springs and geothermal fields**.
 
 <link rel="stylesheet" href="demo/demo.css">
@@ -84,8 +84,8 @@ faults farther and farther away can come to slip.
 ## Faults, fluids, or both?
 
 A swarm that **creeps outward** as the square root of time is a mark of fluids. A main shock with
-aftershocks that die away is the mark of a fault loading its neighbours. Sındırgı's sequence has
-been discussed in terms of both, and **this page cannot decide**: it would need the times and places
+aftershocks that die away is the mark of a fault loading its neighbours. Sındırgı has a main shock of its own
+and lies in geothermal country, which invites both explanations, and **this page cannot decide**: it would need the times and places
 of the small shocks, which it has not analysed.
 
 The pressure model is one-dimensional, from a source held at a steady pressure. Real rock flows

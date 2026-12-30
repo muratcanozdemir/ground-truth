@@ -4,6 +4,8 @@
 import { array, context, readouts, redraw, wasm } from "./common.js";
 
 const NOW = 2026;
+// Years before 1 are written as BC.
+const when = (year) => (year > 0 ? String(year) : `${1 - year} BC`);
 
 for (const root of document.querySelectorAll(".budget-demo")) {
   const stretches = JSON.parse(root.dataset.stretches);
@@ -56,11 +58,11 @@ for (const root of document.querySelectorAll(".budget-demo")) {
     g.textAlign = "right";
     g.fillText(most.toFixed(1), 36, y(most) + 4);
     g.fillText("0", 36, y(0) + 4);
-    g.fillText(String(end), width - 12, height - 6);
+    if (x(end) - x(NOW) > 60) g.fillText(String(end), width - 12, height - 6);
     g.textAlign = "center";
     g.fillText(String(NOW), x(NOW), height - 6);
     g.textAlign = "left";
-    g.fillText(String(since), 40, height - 6);
+    g.fillText(when(since), 40, height - 6);
   }
 
   function update() {
@@ -68,7 +70,7 @@ for (const root of document.querySelectorAll(".budget-demo")) {
     const since = stretches[knob.stretch.selectedIndex][3];
     owed = array(wasm.owed(length, depth, rate, NOW - since, locked), 3);
     readouts(root.querySelector(".numbers"), [
-      ["Last broke", `${since}, ${NOW - since} years ago`],
+      ["Last broke", `${when(since)}, ${NOW - since} years ago`],
       ["Slip owed", `${owed[0].toFixed(1)} m`],
       ["If paid at once", `Mw ${owed[2].toFixed(1)}`],
     ]);

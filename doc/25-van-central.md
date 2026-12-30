@@ -63,7 +63,8 @@ swell that only instruments and satellites see.
 ## Central Anatolia: slow is not safe
 
 [The GPS fit](23-anatolia.md) finds central Anatolia close to rigid, but not perfectly. Faults such
-as the one along the Tuz Gölü (Salt Lake) move perhaps a millimetre a year or less, so that large
+as the one along the Tuz Gölü (Salt Lake) are
+thought to move very slowly, a millimetre a year or so, so that large
 earthquakes on them may be thousands of years apart, longer than any written record here. In 1938
 a magnitude 6.6 struck near Kırşehir.
 
