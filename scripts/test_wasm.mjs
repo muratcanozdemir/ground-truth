@@ -31,6 +31,7 @@ const cases = {
     return read(at, native.field.length, 1);
   },
   slope: () => read(wasm.slope(10, 0.5, 3e3, 0.35, 20e3, 0.1), native.slope.length),
+  stick: () => read(wasm.stick(0.01, 0.015, 1e-5, 5e6, 0.5, 1e-6, 1.25e7, 1600), native.stick.length, 4),
 };
 assert.deepEqual(Object.keys(native), Object.keys(cases), "a solver is missing a case");
 for (const [name, run] of Object.entries(cases)) {
