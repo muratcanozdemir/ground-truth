@@ -25,3 +25,6 @@
 .demo canvas.ground { height: 17em; }
 .demo canvas.curve { height: 9em; }
 .demo canvas.line { height: 15em; }
+.demo canvas.layer { height: 15em; }
+.demo canvas.choice { height: 10em; }
+.demo .warning { color: #d1495b; font-weight: bold; }

@@ -3,6 +3,7 @@
 use mech::beam::{Load, Plate, solve};
 use mech::diffusion::{consolidate, inject, spread};
 use mech::failure::{Slope, Strength, critical};
+use mech::fold::fold;
 use mech::slider::{Slider, run};
 use mech::waves::{Field, Layer, amplification};
 
@@ -90,6 +91,7 @@ fn main() {
         ("stick", stick()),
         ("clay", clay()),
         ("well", well()),
+        ("fold", fold(200.0, 2.0, 0.12, 7)),
     ];
     for (name, values) in cases {
         for v in values {
