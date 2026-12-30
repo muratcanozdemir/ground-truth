@@ -6,7 +6,12 @@
 const SVG = "http://www.w3.org/2000/svg";
 const version = new URL(import.meta.url).search;
 const load = async (name) => (await fetch(new URL(`../map/${name}.json${version}`, import.meta.url))).json();
-const [land, faults, quakes] = await Promise.all([load("land"), load("faults"), load("quakes")]);
+// Turkey and the Aegean, or the region a map names in data-region.
+const sets = new Map();
+for (const { dataset } of document.querySelectorAll(".map-demo")) {
+  const prefix = dataset.region ? `${dataset.region}-` : "";
+  if (!sets.has(prefix)) sets.set(prefix, await Promise.all(["land", "faults", "quakes"].map((n) => load(prefix + n))));
+}
 
 function node(parent, name, attributes, text) {
   const e = document.createElementNS(SVG, name);
@@ -21,6 +26,7 @@ function draw(root) {
   const since = Number(root.dataset.since ?? 1900);
   const until = Number(root.dataset.until ?? 2100);
   const marks = JSON.parse(root.dataset.marks ?? "[]");
+  const [land, faults, quakes] = sets.get(root.dataset.region ? `${root.dataset.region}-` : "");
   const width = Math.max(280, root.querySelector(".map").clientWidth);
   // A degree of longitude is shorter than one of latitude by the cosine of the latitude.
   const east_ = Math.cos((((south + north) / 2) * Math.PI) / 180);
