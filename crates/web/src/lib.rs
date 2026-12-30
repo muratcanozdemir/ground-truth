@@ -7,6 +7,7 @@ use mech::budget::budget;
 use mech::convect::Convection;
 use mech::creep::Burgers;
 use mech::diffusion::{consolidate, inject, spread};
+use mech::dynamic;
 use mech::failure::{Slope, Strength, critical, limits};
 use mech::fault::{creeping, cycle};
 use mech::fold;
@@ -413,4 +414,18 @@ pub extern "C" fn march(count: usize, friction: f64) -> *const f64 {
 pub extern "C" fn owed(length: f64, depth: f64, rate: f64, years: f64, locked: f64) -> *const f64 {
     let b = budget(length, depth, rate, years, locked);
     answer(|to| to.extend([b.slip, b.moment, b.magnitude]))
+}
+
+/// A rupture with inertia (see `mech::dynamic`): `[seconds between rows, rows, front speed m/s
+/// (or NaN), final slip.., slip rate (rows)..]`.
+#[unsafe(no_mangle)]
+pub extern "C" fn dynamic_rupture(excess: f64, seconds: f64) -> *const f64 {
+    let run = dynamic::rupture(excess, seconds);
+    let speed = dynamic::speed(&run, 14e3, 18e3);
+    answer(|to| {
+        let rows = run.rate.len() / dynamic::ALONG;
+        to.extend([run.every, rows as f64, speed]);
+        to.extend(run.slip);
+        to.extend(run.rate);
+    })
 }

@@ -5,6 +5,7 @@ use mech::budget::budget;
 use mech::convect::Convection;
 use mech::creep::Burgers;
 use mech::diffusion::{consolidate, inject, spread};
+use mech::dynamic::rupture;
 use mech::failure::{Slope, Strength, critical};
 use mech::fault::{creeping, cycle};
 use mech::fold::fold;
@@ -139,6 +140,7 @@ fn main() {
             "march",
             march::along(4, 0.4).into_iter().flatten().collect(),
         ),
+        ("dynamic", rupture(1.0, 3.0).slip),
         ("budget", {
             let b = budget(100.0, 15.0, 20.0, 150.0, 0.8);
             vec![b.slip, b.moment, b.magnitude]
