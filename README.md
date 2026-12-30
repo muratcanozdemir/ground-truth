@@ -36,6 +36,7 @@ with demos that run in the browser. The solvers are written from scratch in Rust
 | [Gediz, Simav, Sındırgı: faults, fluids or both?](https://muratcanozdemir.github.io/ground-truth/24-inland.html) | inland clusters, and how water pressure spreads to distant faults |
 | [Van and Central Anatolia](https://muratcanozdemir.github.io/ground-truth/25-van-central.html) | a buried thrust in the east, and slow faults in the middle |
 | [The San Andreas Fault](https://muratcanozdemir.github.io/ground-truth/26-san-andreas.html) | California's creeping, broken and silent stretches, beside Turkey's |
+| [The Himalaya](https://muratcanozdemir.github.io/ground-truth/27-himalaya.html) | one flat thrust under the whole range, what 2015 moved, and the gap to its west |
 
 For understanding, not for design.
 
