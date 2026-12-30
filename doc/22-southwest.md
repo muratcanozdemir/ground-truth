@@ -22,7 +22,7 @@ Rhodes and Dinar the ground shows both.
 <text x="455" y="31" text-anchor="start">7.0</text>
 <text x="180" y="61" text-anchor="end" font-weight="bold">1957 Fethiye</text>
 <text x="180" y="76" text-anchor="end">pair, Mw</text>
-<rect x="190" y="54" width="270" height="20" rx="3" fill="var(--quake)"/>
+<rect x="190" y="54" width="270" height="20" rx="3" fill="var(--water)"/>
 <text x="466" y="69" text-anchor="start">7.1 and 7.3</text>
 <text x="180" y="99" text-anchor="end" font-weight="bold">1995 Dinar</text>
 <text x="180" y="114" text-anchor="end">Mw</text>

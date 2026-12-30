@@ -2,7 +2,7 @@
 
 In 1985 an earthquake 350 km away wrecked buildings in Mexico City. The worst damage was where the
 city stands on the soft clay of an old lake, and among buildings of middling height, roughly six to
-twenty storeys. Soft ground had picked out one frequency and amplified it, and those buildings
+fifteen storeys. Soft ground had picked out one frequency and amplified it, and those buildings
 happened to sway at that frequency too.
 
 <link rel="stylesheet" href="demo/demo.css">

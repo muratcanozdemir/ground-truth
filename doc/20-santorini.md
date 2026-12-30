@@ -42,7 +42,7 @@ one study finds that landslides it set off made most of that.
 ## 2025: a swarm
 
 No single large shock, but a crowd of small and moderate ones, migrating, the largest 5.3. Later
-analysis describes a **dike** some 30 km long: a thin vertical sheet of molten rock forcing its way
+analysis describes a **dike** some 13 km long: a thin vertical sheet of molten rock forcing its way
 through the crust, cracking the rock around it as it goes.
 
 ## Telling them apart
@@ -84,8 +84,8 @@ rock, with no sea, no volcano and no magma pressure: the opening is prescribed, 
 ## Where this comes from
 
 Wikipedia's articles on the 1956 Amorgos earthquake, Santorini and Kolumbo (read December 2026).
-For the coupled magma system beneath Santorini and Kolumbo see Isken et al., *Nature* 645, 2025,
-which this page cites through Wikipedia and has not read.
+For the coupled magma system beneath Santorini and Kolumbo see Isken et al., *Nature* 645, 2025.
+The dike's length is from its abstract; this page has not read the paper itself.
 
 ## Exercises
 
