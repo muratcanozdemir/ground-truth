@@ -32,3 +32,4 @@
 - [Gediz, Simav, Sındırgı: faults, fluids or both?](24-inland.md)
 - [Van and Central Anatolia](25-van-central.md)
 - [The San Andreas Fault](26-san-andreas.md)
+- [The Himalaya](27-himalaya.md)
