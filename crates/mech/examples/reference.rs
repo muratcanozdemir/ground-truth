@@ -1,6 +1,8 @@
 //! Prints a solution from each solver, one number a line, for `scripts/test_wasm.mjs` to hold the wasm build against.
 
 use mech::beam::{Load, Plate, solve};
+use mech::convect::Convection;
+use mech::creep::Burgers;
 use mech::diffusion::{consolidate, inject, spread};
 use mech::failure::{Slope, Strength, critical};
 use mech::fold::fold;
@@ -91,6 +93,25 @@ fn sand() -> Vec<f64> {
     sand.grains.iter().flat_map(|g| [g.x, g.y]).collect()
 }
 
+fn mantle() -> Vec<f64> {
+    let mut mantle = Convection::new(1e4);
+    for _ in 0..100 {
+        mantle.step();
+    }
+    mantle.temperature
+}
+
+fn concrete() -> Vec<f64> {
+    let body = Burgers {
+        maxwell: 8.0,
+        delayed: 1.5,
+        kelvin: 0.7,
+    };
+    (0..=300)
+        .map(|i| body.strain(f64::from(i) / 50.0, 3.0))
+        .collect()
+}
+
 fn main() {
     let cases = [
         ("beam", beam()),
@@ -102,6 +123,8 @@ fn main() {
         ("well", well()),
         ("fold", fold(200.0, 2.0, 0.12, 7)),
         ("sand", sand()),
+        ("mantle", mantle()),
+        ("creep", concrete()),
     ];
     for (name, values) in cases {
         for v in values {

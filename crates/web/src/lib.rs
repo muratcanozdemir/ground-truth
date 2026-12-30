@@ -3,6 +3,8 @@
 use std::cell::RefCell;
 
 use mech::beam::{Load, Plate, solve};
+use mech::convect::Convection;
+use mech::creep::Burgers;
 use mech::diffusion::{consolidate, inject, spread};
 use mech::failure::{Slope, Strength, critical, limits};
 use mech::fold;
@@ -13,6 +15,7 @@ use mech::wedge::{PUSH, Sandbox, Wedge, surface_slope};
 thread_local! {
     static OUT: RefCell<Vec<f64>> = const { RefCell::new(Vec::new()) };
     static FIELD: RefCell<Option<Field>> = const { RefCell::new(None) };
+    static MANTLE: RefCell<Option<Convection>> = const { RefCell::new(None) };
     static SAND: RefCell<Option<Sandbox>> = const { RefCell::new(None) };
 }
 
@@ -294,4 +297,49 @@ pub extern "C" fn sand_step(steps: u32) -> *const f64 {
             }
         })
     })
+}
+
+/// Starts convection afresh at Rayleigh number `rayleigh`.
+#[unsafe(no_mangle)]
+pub extern "C" fn convect_start(rayleigh: f64) {
+    MANTLE.set(Some(Convection::new(rayleigh)));
+}
+
+/// Takes `steps` steps and returns
+/// `[time, Nusselt, rms speed, fastest change, temperature.., (u, v)..]`.
+#[unsafe(no_mangle)]
+pub extern "C" fn convect_step(steps: u32) -> *const f64 {
+    MANTLE.with_borrow_mut(|mantle| {
+        let mantle = mantle.get_or_insert_with(|| Convection::new(1e4));
+        let mut change = 0.0;
+        for _ in 0..steps {
+            change = mantle.step();
+        }
+        answer(|to| {
+            to.extend([mantle.time, mantle.nusselt(), mantle.speed(), change]);
+            to.extend(&mantle.temperature);
+            let side = mech::convect::N + 1;
+            for n in 0..side * side {
+                let (u, v) = mantle.velocity(n % side, n / side);
+                to.extend([u, v]);
+            }
+        })
+    })
+}
+
+/// Strain (in elastic strains) at 301 times from 0 to `until`, under a load taken off at `off`.
+#[unsafe(no_mangle)]
+pub extern "C" fn creep(
+    maxwell: f64,
+    delayed: f64,
+    kelvin: f64,
+    off: f64,
+    until: f64,
+) -> *const f64 {
+    let body = Burgers {
+        maxwell,
+        delayed,
+        kelvin,
+    };
+    answer(|to| to.extend((0..=300).map(|i| body.strain(until * f64::from(i) / 300.0, off))))
 }
