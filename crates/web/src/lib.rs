@@ -10,6 +10,7 @@ use mech::failure::{Slope, Strength, critical, limits};
 use mech::fault::{creeping, cycle};
 use mech::fold;
 use mech::slider::{Slider, run};
+use mech::tsunami::crossing;
 use mech::waves::{DEEP, Field, Layer, WIDE, amplification, profile};
 use mech::wedge::{PUSH, Sandbox, Wedge, surface_slope};
 
@@ -360,5 +361,18 @@ pub extern "C" fn creeping_cycle(creep_depth: f64, excess: f64) -> *const f64 {
             to.extend(c.surface.into_iter().flat_map(|(t, s)| [t, s]));
         }
         None => to.extend([0.0; 3]),
+    })
+}
+
+/// A sudden fall of the sea floor and the wave it sends to a shore (see `mech::tsunami`):
+/// `[seconds between frames, places in a frame, frames, depth.., shore.., surface (frames)..]`.
+#[unsafe(no_mangle)]
+pub extern "C" fn tsunami(deep: f64, shelf: f64, drop: f64, width: f64, until: f64) -> *const f64 {
+    let c = crossing(deep, shelf, drop, width, until);
+    answer(|to| {
+        to.extend([c.every, c.depth.len() as f64, c.shore.len() as f64]);
+        to.extend(c.depth);
+        to.extend(c.shore);
+        to.extend(c.frames);
     })
 }

@@ -17,3 +17,4 @@
 - [Where the ground breaks](fault-lines.md)
 - [İsmetpaşa: a fault that creeps](10-ismetpasa.md)
 - [Antakya: the ground under the city](11-antakya.md)
+- [Samos and İzmir: far away, and hit hard](12-izmir.md)

@@ -48,6 +48,11 @@ const cases = {
   },
   creep: () => read(wasm.creep(8, 1.5, 0.7, 3, 6), native.creep.length),
   ismetpasa: () => read(wasm.creeping_cycle(5e3, 0.01), native.ismetpasa.length, 3),
+  tsunami: () => {
+    const at = wasm.tsunami(500, 15e3, 1, 10e3, 1500);
+    const [, places] = read(at, 2);
+    return read(at, native.tsunami.length, 3 + places);
+  },
 };
 assert.deepEqual(Object.keys(native), Object.keys(cases), "a solver is missing a case");
 for (const [name, run] of Object.entries(cases)) {
