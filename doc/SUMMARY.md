@@ -24,3 +24,4 @@
 - [6 February 2023: two great earthquakes](16-kahramanmaras.md)
 - [The Dead Sea and Cyprus junction](17-dead-sea.md)
 - [Elazığ 2020 and the gaps that remain](18-elazig.md)
+- [Crete, 365 and 1303: which fault lifted an island?](19-crete.md)

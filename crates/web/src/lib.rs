@@ -7,6 +7,7 @@ use mech::budget::budget;
 use mech::convect::Convection;
 use mech::creep::Burgers;
 use mech::diffusion::{consolidate, inject, spread};
+use mech::dip;
 use mech::dynamic;
 use mech::failure::{Slope, Strength, critical, limits};
 use mech::fault::{creeping, cycle};
@@ -427,5 +428,30 @@ pub extern "C" fn dynamic_rupture(excess: f64, seconds: f64) -> *const f64 {
         to.extend([run.every, rows as f64, speed]);
         to.extend(run.slip);
         to.extend(run.rate);
+    })
+}
+
+/// Surface movement above a dipping fault or a dike (see `mech::dip`), at 241 places from
+/// `-half` to `half` of its upper edge: `[(along, up)..]`. Lengths in km, `slip` and `open` in m.
+#[unsafe(no_mangle)]
+pub extern "C" fn dip_surface(
+    top: f64,
+    width: f64,
+    degrees: f64,
+    slip: f64,
+    open: f64,
+    half: f64,
+) -> *const f64 {
+    let fault = dip::Fault {
+        top,
+        width,
+        dip: degrees.to_radians(),
+        slip,
+        open,
+    };
+    answer(|to| {
+        for i in 0..241 {
+            to.extend(fault.surface(half * (i as f64 / 120.0 - 1.0)));
+        }
     })
 }
