@@ -38,6 +38,7 @@ with demos that run in the browser. The solvers are written from scratch in Rust
 | [The San Andreas Fault](https://muratcanozdemir.github.io/ground-truth/26-san-andreas.html) | California's creeping, broken and silent stretches, beside Turkey's |
 | [The Himalaya](https://muratcanozdemir.github.io/ground-truth/27-himalaya.html) | one flat thrust under the whole range, what 2015 moved, and the gap to its west |
 | [The Japan Trench, 2011](https://muratcanozdemir.github.io/ground-truth/28-japan.html) | the plate contact that moved tens of metres, and the coast that sank |
+| [Earthquakes people set off](https://muratcanozdemir.github.io/ground-truth/29-induced.html) | Oklahoma's wastewater and Groningen's gas |
 
 For understanding, not for design.
 
