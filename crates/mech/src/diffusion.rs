@@ -104,7 +104,7 @@ pub fn spread(first: f64, last: f64, n: usize) -> Vec<f64> {
 }
 
 /// How far the computed ground reaches from a well, in units of the distance to the fault.
-const REACH: usize = 12;
+const REACH: usize = 40;
 
 /// Pressure held at 1 at `z = 0` from time zero, in ground at first at 0. Returns the profile
 /// out to `z = 4` and the value at `z = 1`, at each time.
@@ -186,12 +186,14 @@ mod tests {
                 .sum();
             1.0 - 2.0 / PI.sqrt() * area
         };
-        let times = [0.1, 1.0, 5.0];
+        // 50 is the demo's last time, when the pressure has spread furthest.
+        let times = [0.1, 1.0, 5.0, 50.0];
         let (profiles, there) = inject(&times);
         for (i, t) in times.iter().enumerate() {
             let want = erfc(1.0 / (2.0 * f64::sqrt(*t)));
             assert!((there[i] - want).abs() < 2e-3, "{} {want}", there[i]);
             assert!((profiles[i][200] - erfc(1.0 / f64::sqrt(*t))).abs() < 2e-3);
+            assert!((profiles[i][400] - erfc(2.0 / f64::sqrt(*t))).abs() < 2e-3);
         }
     }
 }

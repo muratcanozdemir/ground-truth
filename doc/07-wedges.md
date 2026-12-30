@@ -81,9 +81,11 @@ F. A. Dahlen gave the exact form for wedges without cohesion in 1984:
 </p>
 </div>
 
-Raise the pore pressure and the taper barely changes unless the base is weaker than the wedge. In
-nature it often is, with water trapped along it, and that is how very thin sheets of rock travel
-very far: a puzzle that pore pressure was first used to solve.
+Raise the pore pressure, here the same inside the wedge and on its base, and the taper thins: dry
+sand on a board holds about 6°, and at a ratio of 0.9 only 1.5°. A dipping base or water above
+softens the effect. In nature the pressure along the base can be higher still than inside, which
+makes the base very weak. That is how very thin sheets of rock travel very far, a puzzle that
+M. King Hubbert and W. W. Rubey used pore pressure to solve in 1959.
 
 The Taiwan preset follows D. Davis, J. Suppe and F. A. Dahlen's 1983 study: friction coefficients
 1.03 within and 0.85 on the base. The dip of 6° and pore pressure ratio of 0.7 are round values, and
@@ -107,6 +109,7 @@ higher on a rougher base.
 
 ## Exercises
 
-1. What taper can a wedge hold on a frictionless base, and why?
+1. What taper can a wedge hold on a level base without friction, and why?
 2. Set the base friction equal to the wedge's. What does the taper become for $\beta = 0$?
-3. Why does a submarine wedge with the same friction stand differently from a dry one?
+3. Choose dry sand on a board and tick *Under water*: the pore pressure rises, yet the taper does
+   not change. Why?

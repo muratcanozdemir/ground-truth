@@ -47,9 +47,9 @@ and conduction drains the heat away before it gets far. One number says who wins
 $$Ra = \frac{\rho g \alpha\,\Delta T H^3}{\eta \kappa}$$
 
 with $\alpha$ the thermal expansion, $\Delta T$ the temperature difference, $H$ the depth and
-$\kappa$ the thermal diffusivity. The cube of the depth is why size matters: a pan of syrup needs a
-hard boil, while the mantle, 2900 km deep, has $Ra$ of the order of ten million or more despite a
-viscosity near $10^{21}$ Pa·s.
+$\kappa$ the thermal diffusivity. The cube of the depth is why size matters: a thimble of
+syrup warmed from below only conducts, while the mantle, 2900 km deep, has $Ra$ of the order of
+ten million or more despite a viscosity near $10^{21}$ Pa·s.
 
 <div class="demo convect-demo">
 <canvas class="convect" role="img" aria-label="Temperature and flow in a box heated from below"></canvas>
@@ -57,7 +57,7 @@ viscosity near $10^{21}$ Pa·s.
 <p>
 <button type="button" class="run">Pause</button>
 <button type="button" class="finish">Skip to steady</button>
-<label>Rayleigh number, each step ×10 <input type="range" data-name="rayleigh" min="2.6" max="5" step="0.1" value="4"> <output></output></label>
+<label>Rayleigh number (logarithmic) <input type="range" data-name="rayleigh" min="2.6" max="5" step="0.1" value="4"> <output></output></label>
 </p>
 </div>
 
@@ -99,8 +99,10 @@ compared with its springs and dashpots stepped through time.
 
 ## Exercises
 
-1. Glass in old windows is said to have flowed. With $\eta$ well over $10^{30}$ Pa·s at room
-   temperature, what is its Maxwell time?
+1. Glass in old windows is said to have flowed. A
+   [study of a medieval glass like Westminster Abbey's](https://doi.org/10.1111/jace.15092) puts its
+   viscosity at room temperature near $10^{24}$ Pa·s or more. With a stiffness of 70 GPa, what is its Maxwell
+   time? Compare that with the age of a cathedral.
 2. Why does doubling the depth of a layer raise $Ra$ eightfold?
 3. Estimate the mantle's $Ra$ with $\rho = 4000$ kg/m³, $\alpha = 2\times10^{-5}$ K⁻¹,
    $\Delta T = 3000$ K and $\kappa = 10^{-6}$ m²/s.

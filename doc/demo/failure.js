@@ -157,7 +157,8 @@ function values() {
   return {
     height: 10 ** Number(knob.height.value),
     angle: Number(knob.angle.value),
-    cohesion: 10 ** Number(knob.cohesion.value),
+    // All the way down is none at all, which a logarithmic slider cannot otherwise reach.
+    cohesion: knob.cohesion.value === knob.cohesion.min ? 0 : 10 ** Number(knob.cohesion.value),
     friction: Number(knob.friction.value),
     water: Number(knob.water.value),
   };

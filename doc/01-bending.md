@@ -138,11 +138,11 @@ ocean model.
 
 | Quantity | Used here | Source |
 |---|---|---|
-| Sand stiffness $k$ | 10 to 80 MN/m³ | J. E. Bowles's table for medium dense sand, about 9.6 to 80, as reproduced in [this design note](https://community.ptc.com/sejnu66972/attachments/sejnu66972/PTCMathcad/20459/1/beam%20on%20elastic%20foundation.pdf). A rough guide, not a design value |
+| Sand stiffness $k$ | 10 to 80 MN/m³ | J. E. Bowles's table for medium dense sand, about 9.6 to 80, as reproduced in [the Straus7 help](https://www.strand7.com/straus7r3help/Content/Topics/SpecialTopics/SpecialModulusSubgradeReaction.htm). A rough guide, not a design value |
 | Concrete $E$, $\nu$ | 30 GPa, 0.2 | usual textbook values |
-| Elastic thickness under Hawaii | 30 km, adjustable 15 to 45 | published fits are mostly 25 to 40 km, for example [Watts and ten Brink (1989)](https://agupubs.onlinelibrary.wiley.com/doi/10.1029/JB094iB08p10473) |
+| Elastic thickness under Hawaii | 30 km, adjustable 15 to 45 | published fits differ: 40 km in [Watts and ten Brink (1989)](https://doi.org/10.1029/JB094iB08p10473), about 27 km in [Cilli and others (2023)](https://doi.org/10.1029/2023JB026577) |
 | Lithosphere $E$, $\nu$, mantle density | 70 GPa, 0.25, 3300 kg/m³ | usual textbook values, as in Turcotte and Schubert's *Geodynamics* |
-| Density of the fill | 1030 (water) to 2800 (rock) kg/m³ | the default, 2700, is near a recent fit for the Hawaiian Ridge |
+| Density of the fill | 1030 (water) to 2800 (rock) kg/m³ | the default, 2700, is the average that Cilli and others fitted around Hawaii |
 
 This page is for understanding, not for design.
 
