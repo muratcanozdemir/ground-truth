@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Cuts open map data down to Turkey and the Aegean, for doc/demo/map.js.
+"""Cuts open map data down to Turkey and the Aegean, or another region, for doc/demo/map.js.
 
 Takes a directory holding three downloads, and writes doc/map/*.json:
   land.geojson    Natural Earth 1:10m land (public domain)
@@ -62,10 +62,10 @@ def within(point):
     return WEST <= point[0] <= EAST and SOUTH <= point[1] <= NORTH
 
 
-def main(source):
+def main(source, prefix=""):
     source, out = pathlib.Path(source), pathlib.Path(__file__).resolve().parent.parent / "doc" / "map"
     load = lambda name: json.loads((source / name).read_text())["features"]
-    write = lambda name, data: (out / name).write_text(json.dumps(data, separators=(",", ":"), ensure_ascii=False) + "\n")
+    write = lambda name, data: (out / (prefix + name)).write_text(json.dumps(data, separators=(",", ":"), ensure_ascii=False) + "\n")
 
     land = []
     for feature in load("land.geojson"):
@@ -104,4 +104,9 @@ def main(source):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1])
+    # Another part of the world: maps.py <downloads> <name> <west> <south> <east> <north>
+    if len(sys.argv) > 2:
+        WEST, SOUTH, EAST, NORTH = map(float, sys.argv[3:7])
+        main(sys.argv[1], sys.argv[2] + "-")
+    else:
+        main(sys.argv[1])
