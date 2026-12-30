@@ -6,3 +6,4 @@ pub mod failure;
 pub mod fold;
 pub mod slider;
 pub mod waves;
+pub mod wedge;

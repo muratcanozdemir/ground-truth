@@ -6,6 +6,7 @@ use mech::failure::{Slope, Strength, critical};
 use mech::fold::fold;
 use mech::slider::{Slider, run};
 use mech::waves::{Field, Layer, amplification};
+use mech::wedge::{PUSH, Sandbox};
 
 fn beam() -> Vec<f64> {
     let out = solve(
@@ -82,6 +83,14 @@ fn well() -> Vec<f64> {
     inject(&spread(0.02, 50.0, 121)).1
 }
 
+fn sand() -> Vec<f64> {
+    let mut sand = Sandbox::new(160, 8, 0.5, 0.4);
+    for _ in 0..200 {
+        sand.step(PUSH);
+    }
+    sand.grains.iter().flat_map(|g| [g.x, g.y]).collect()
+}
+
 fn main() {
     let cases = [
         ("beam", beam()),
@@ -92,6 +101,7 @@ fn main() {
         ("clay", clay()),
         ("well", well()),
         ("fold", fold(200.0, 2.0, 0.12, 7)),
+        ("sand", sand()),
     ];
     for (name, values) in cases {
         for v in values {

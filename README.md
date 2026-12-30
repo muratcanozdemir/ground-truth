@@ -15,6 +15,7 @@ with demos that run in the browser. The solvers are written from scratch in Rust
 | [Stick-slip](https://muratcanozdemir.github.io/ground-truth/04-stick-slip.html) | a squeaking joint, and the earthquake cycle of a fault |
 | [Pore water](https://muratcanozdemir.github.io/ground-truth/05-pore-water.html) | a settling clay layer and a dam foundation, and earthquakes set off by injection |
 | [Folding](https://muratcanozdemir.github.io/ground-truth/06-folding.html) | the wrinkling skin of a sandwich panel, and folded layers of rock |
+| [Wedges](https://muratcanozdemir.github.io/ground-truth/07-wedges.html) | sand pushed in a box, and the thrust belts of mountains |
 
 For understanding, not for design.
 

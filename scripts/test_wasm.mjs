@@ -35,6 +35,12 @@ const cases = {
   clay: () => read(wasm.consolidation(0, 0.2), native.clay.length, 121),
   well: () => read(wasm.injection(), native.well.length, 121),
   fold: () => read(wasm.folded(200, 2, 0.12, 7), native.fold.length, 1),
+  sand: () => {
+    wasm.sand_start(0.4);
+    const at = wasm.sand_step(200);
+    // x and y of each grain, out of x, y, radius and layer.
+    return read(at, 2 * native.sand.length, 2).filter((_, i) => i % 4 < 2);
+  },
 };
 assert.deepEqual(Object.keys(native), Object.keys(cases), "a solver is missing a case");
 for (const [name, run] of Object.entries(cases)) {
@@ -42,6 +48,6 @@ for (const [name, run] of Object.entries(cases)) {
   const worst = Math.max(...native[name].map((x, i) => Math.abs(x - got[i]) / Math.max(1, Math.abs(x))));
   assert(worst < 1e-9, `${name}: wasm differs from native by ${worst}`);
   const began = performance.now();
-  for (let i = 0; i < 20; i++) run();
-  console.log(`${name}: wasm matches native (worst ${worst}), ${((performance.now() - began) / 20).toFixed(2)} ms.`);
+  for (let i = 0; i < 5; i++) run();
+  console.log(`${name}: wasm matches native (worst ${worst}), ${((performance.now() - began) / 5).toFixed(2)} ms.`);
 }

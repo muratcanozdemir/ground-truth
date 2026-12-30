@@ -8,3 +8,4 @@
 - [Stick-slip](04-stick-slip.md)
 - [Pore water](05-pore-water.md)
 - [Folding](06-folding.md)
+- [Wedges](07-wedges.md)
