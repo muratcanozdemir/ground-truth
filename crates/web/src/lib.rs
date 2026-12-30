@@ -7,6 +7,7 @@ use mech::convect::Convection;
 use mech::creep::Burgers;
 use mech::diffusion::{consolidate, inject, spread};
 use mech::failure::{Slope, Strength, critical, limits};
+use mech::fault::{creeping, cycle};
 use mech::fold;
 use mech::slider::{Slider, run};
 use mech::waves::{DEEP, Field, Layer, WIDE, amplification, profile};
@@ -342,4 +343,22 @@ pub extern "C" fn creep(
         kelvin,
     };
     answer(|to| to.extend((0..=300).map(|i| body.strain(until * f64::from(i) / 300.0, off))))
+}
+
+/// One earthquake cycle of a section that creeps at the top (see `mech::fault::creeping`):
+/// `[years to the next, patches, samples, slip in the quake (patches).., slip after it
+/// (patches).., (years since, surface slip) (samples)..]`. All zero if there is no cycle.
+#[unsafe(no_mangle)]
+pub extern "C" fn creeping_cycle(creep_depth: f64, excess: f64) -> *const f64 {
+    let found = cycle(creeping(creep_depth, excess), 2, 3000.0);
+    answer(|to| match found {
+        Some(c) => {
+            let interval = c.interval.unwrap_or(0.0);
+            to.extend([interval, c.sudden.len() as f64, c.surface.len() as f64]);
+            to.extend(c.sudden);
+            to.extend(c.quiet);
+            to.extend(c.surface.into_iter().flat_map(|(t, s)| [t, s]));
+        }
+        None => to.extend([0.0; 3]),
+    })
 }

@@ -5,6 +5,7 @@ use mech::convect::Convection;
 use mech::creep::Burgers;
 use mech::diffusion::{consolidate, inject, spread};
 use mech::failure::{Slope, Strength, critical};
+use mech::fault::{creeping, cycle};
 use mech::fold::fold;
 use mech::slider::{Slider, run};
 use mech::waves::{Field, Layer, amplification};
@@ -112,6 +113,11 @@ fn concrete() -> Vec<f64> {
         .collect()
 }
 
+fn ismetpasa() -> Vec<f64> {
+    let c = cycle(creeping(5e3, 0.01), 2, 3000.0).expect("a cycle");
+    [c.sudden, c.quiet].concat()
+}
+
 fn main() {
     let cases = [
         ("beam", beam()),
@@ -125,6 +131,7 @@ fn main() {
         ("sand", sand()),
         ("mantle", mantle()),
         ("creep", concrete()),
+        ("ismetpasa", ismetpasa()),
     ];
     for (name, values) in cases {
         for v in values {

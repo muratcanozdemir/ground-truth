@@ -39,8 +39,8 @@ pub struct Sequence {
     /// separation from its mirror image above the free surface.
     direct: Vec<f64>,
     image: Vec<f64>,
-    /// Shear stress before any slip, Pa.
-    prestress: f64,
+    /// Shear stress on each patch before any slip, Pa.
+    prestress: Vec<f64>,
     pub time: f64,
     pub slip: Vec<f64>,
     /// `ln(V0 θ / Dc)`.
@@ -78,8 +78,8 @@ impl Fault {
         }
     }
 
-    /// Starts with no slip, every patch sliding at the plate rate, under the stress that holds
-    /// the deepest patch steady there.
+    /// Starts with no slip, every patch sliding at the plate rate, under the friction coefficient
+    /// that holds the deepest patch steady there.
     pub fn start(self) -> Sequence {
         let n = self.patches.len();
         let unit = self.modulus / (2.0 * PI * self.spacing);
@@ -95,15 +95,16 @@ impl Fault {
         let damping = self.damping();
         let deepest = self.patches[n - 1];
         let steady = self.slider(deepest).friction(v, (V0 / v).ln());
-        let prestress = deepest.normal * steady + damping * v;
+        let prestress = self
+            .patches
+            .iter()
+            .map(|p| p.normal * steady + damping * v)
+            .collect();
         // The state that makes each patch slide at the plate rate under that stress.
         let psi = self
             .patches
             .iter()
-            .map(|p| {
-                let strength = (prestress - damping * v) / p.normal;
-                (p.a * (2.0 * V0 / v * (strength / p.a).sinh()).ln() - MU0) / p.b
-            })
+            .map(|p| (p.a * (2.0 * V0 / v * (steady / p.a).sinh()).ln() - MU0) / p.b)
             .collect();
         let mut sequence = Sequence {
             direct,
@@ -139,7 +140,7 @@ impl Sequence {
         let deficit: Vec<f64> = slip.iter().map(|s| s - plate).collect();
         (0..n)
             .map(|i| {
-                let mut sum = self.prestress;
+                let mut sum = self.prestress[i];
                 for (j, d) in deficit.iter().enumerate() {
                     // Negative on the patch itself: slipping relieves its stress.
                     sum += (self.direct[i.abs_diff(j)] + self.image[i + j]) * d;
@@ -241,6 +242,127 @@ impl Sequence {
     }
 }
 
+/// Where the parts of a year are told apart, s.
+pub const YEAR: f64 = 3.156e7;
+
+/// A section of the North Anatolian Fault that creeps at the top: strengthening down to about
+/// `creep_depth` by `excess = a − b`, weakening from there to 14 km, strengthening below.
+/// The normal stress grows with depth to 50 MPa.
+pub fn creeping(creep_depth: f64, excess: f64) -> Fault {
+    const SPACING: f64 = 200.0;
+    const DEPTH: f64 = 24e3;
+    // 22 mm a year, in the range that satellites measure across this part of the fault.
+    const PLATE: f64 = 0.022 / YEAR;
+    // Depth of the base of the earthquakes, and the height of the changes from one friction to
+    // another.
+    const BASE: f64 = 14e3;
+    const CHANGE: f64 = 1e3;
+    let b = 0.015;
+    let weakening = -0.005;
+    let patches = (0..(DEPTH / SPACING) as usize)
+        .map(|i| {
+            let z = (i as f64 + 0.5) * SPACING;
+            let top = ((creep_depth - z) / CHANGE + 0.5).clamp(0.0, 1.0);
+            let bottom = ((z - BASE) / CHANGE + 0.5).clamp(0.0, 1.0);
+            Patch {
+                a: b + weakening + (excess - weakening) * top + 0.015 * bottom,
+                b,
+                distance: 0.015,
+                normal: (1e6 + 18e3 * z).min(50e6),
+            }
+        })
+        .collect();
+    let wave_speed = 3464.0;
+    Fault {
+        patches,
+        spacing: SPACING,
+        modulus: 2670.0 * wave_speed * wave_speed,
+        wave_speed,
+        plate: PLATE,
+    }
+}
+
+/// Speeds at which an earthquake is taken to begin and to be over, m/s.
+const QUAKE: f64 = 1e-2;
+const OVER: f64 = 1e-3;
+/// Slips that follow within this long, s, are counted with the earthquake that set them off.
+const APART: f64 = YEAR;
+
+/// One earthquake and the quiet after it, from a fault that has forgotten how it started.
+pub struct Cycle {
+    /// Years from this earthquake to the next, or none within the time given.
+    pub interval: Option<f64>,
+    /// Slip of each patch during the earthquake, m.
+    pub sudden: Vec<f64>,
+    /// Slip of each patch from the end of the earthquake to the start of the next, m.
+    pub quiet: Vec<f64>,
+    /// Years since the earthquake began, and slip at the surface since then, m.
+    pub surface: Vec<(f64, f64)>,
+}
+
+/// Runs `fault` through `skip` earthquakes and records the one after, watching for at most
+/// `years` in all. `None` if there are not that many.
+pub fn cycle(fault: Fault, skip: usize, years: f64) -> Option<Cycle> {
+    let mut s = fault.start();
+    let end = years * YEAR;
+    let mut count = 0;
+    let mut seismic = false;
+    // A bound on the work, far above what the demo's ranges need.
+    let mut budget = 400_000u32;
+    // The last time an earthquake began, and the recorded one: its time and the slip before it.
+    let mut last = f64::NEG_INFINITY;
+    let mut began: Option<(f64, Vec<f64>)> = None;
+    let mut over: Vec<f64> = Vec::new();
+    let mut surface: Vec<(f64, f64)> = Vec::new();
+    let mut interval = None;
+    while s.time < end && budget > 0 {
+        budget -= 1;
+        let before = s.slip.clone();
+        s.advance((end - s.time).min(YEAR));
+        let fastest = s.fastest();
+        if !seismic && fastest > QUAKE {
+            seismic = true;
+            if s.time - last > APART {
+                last = s.time;
+                count += 1;
+                if count == skip + 1 {
+                    began = Some((s.time, before));
+                } else if let Some((time, _)) = &began {
+                    interval = Some((s.time - time) / YEAR);
+                    break;
+                }
+            }
+        } else if seismic && fastest < OVER {
+            seismic = false;
+            if began.as_ref().is_some_and(|(t, _)| s.time - t < APART) {
+                over.clone_from(&s.slip);
+            }
+        }
+        if let Some((time, slip)) = &began {
+            let since = (s.time - time) / YEAR;
+            // Every step in the earthquake and just after; then a few a year.
+            if surface
+                .last()
+                .is_none_or(|&(t, _)| since - t > 0.02 * t.min(10.0))
+            {
+                surface.push((since, s.slip[0] - slip[0]));
+            }
+        }
+    }
+    let (_, start) = began?;
+    if over.is_empty() {
+        return None;
+    }
+    let sudden = over.iter().zip(&start).map(|(a, b)| a - b).collect();
+    let quiet = s.slip.iter().zip(&over).map(|(a, b)| a - b).collect();
+    Some(Cycle {
+        interval,
+        sudden,
+        quiet,
+        surface,
+    })
+}
+
 /// The first problem of the SCEC community exercise on earthquake sequences (BP1-QD, Erickson
 /// and Jiang 2018), with patches `spacing` metres high: velocity weakening down to 15 km,
 /// strengthening below 18 km, rate-and-state to 40 km.
@@ -272,8 +394,6 @@ pub fn bp1(spacing: f64) -> Fault {
 mod tests {
     use super::*;
 
-    const YEAR: f64 = 3.156e7;
-
     /// A crack that slips uniformly from the surface down to `depth` in a half-space is a screw
     /// dislocation and its image: the stress is known exactly.
     #[test]
@@ -291,7 +411,7 @@ mod tests {
         for (i, s) in stress.iter().enumerate() {
             let z = (i as f64 + 0.5) * spacing;
             let want = modulus / (2.0 * PI) * (1.0 / (z - depth) - 1.0 / (z + depth));
-            let got = s - sequence.prestress;
+            let got = s - sequence.prestress[i];
             assert!(
                 (got - want).abs() < 1e-6 * want.abs().max(1.0),
                 "{z}: {got} {want}"
@@ -372,5 +492,55 @@ mod tests {
         assert!((0.17..0.28).contains(&second_peak), "{second_peak}");
         assert!((28.5e6..31e6).contains(&before), "{before}");
         assert!((26e6..28.5e6).contains(&after), "{after}");
+    }
+
+    /// Offset of the wall at İsmetpaşa station, built across the fault in 1957: the year and the
+    /// millimetres (Bilham et al. 2016, table 1). The earthquake before it was in 1944.
+    const WALL: [(f64, f64); 5] = [
+        (1969.4, 125.0),
+        (1978.7, 204.0),
+        (1984.4, 276.0),
+        (2007.7, 455.0),
+        (2016.3, 516.0),
+    ];
+
+    /// The creeping section follows the wall to within 15%, keeps the earthquake off the
+    /// surface, and halving its patches changes little.
+    #[test]
+    fn creep_as_at_ismetpasa() {
+        for halve in [false, true] {
+            let mut fault = creeping(5e3, 0.01);
+            if halve {
+                fault.patches = fault.patches.iter().flat_map(|&p| [p, p]).collect();
+                fault.spacing /= 2.0;
+            }
+            let c = cycle(fault, 2, 3000.0).unwrap();
+            let at = |years: f64| {
+                let i = c.surface.partition_point(|p| p.0 < years);
+                c.surface[i].1
+            };
+            let built = at(1957.0 - 1944.1);
+            for (year, offset) in WALL {
+                let got = 1000.0 * (at(year - 1944.1) - built);
+                println!("{year}: {got:.0} mm, wall {offset}");
+                assert!((got / offset - 1.0).abs() < 0.15, "{year}: {got} {offset}");
+            }
+            let deep = c.sudden.iter().fold(0.0f64, |a, &b| a.max(b));
+            assert!(c.sudden[0] < 0.2 && deep > 1.0, "{} {deep}", c.sudden[0]);
+        }
+    }
+
+    /// With the top weakening like the rest, the earthquake breaks the surface and there is
+    /// little creep after it.
+    #[test]
+    fn a_locked_fault_breaks_the_surface() {
+        let c = cycle(creeping(4e3, -0.002), 2, 3000.0).unwrap();
+        let interval = c.interval.unwrap();
+        let after = c.surface.last().unwrap().1 - c.sudden[0];
+        assert!(
+            c.sudden[0] > 1.0 && after < 0.2 * c.sudden[0],
+            "{} {after} {interval}",
+            c.sudden[0]
+        );
     }
 }

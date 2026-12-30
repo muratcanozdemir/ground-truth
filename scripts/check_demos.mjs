@@ -96,6 +96,7 @@ try {
     const e = document.querySelector(${JSON.stringify(selector)});
     e.value = ${JSON.stringify(String(value))};
     e.dispatchEvent(new Event("input"));
+    e.dispatchEvent(new Event("change"));
   })()`);
   const click = (selector) => run(`document.querySelector(${JSON.stringify(selector)}).click()`);
   const read = async (key, i = 0) => Number(await run(`document.querySelectorAll(".demo")[${i}].dataset.${key}`));
