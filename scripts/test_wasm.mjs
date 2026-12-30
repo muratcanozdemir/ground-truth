@@ -58,6 +58,7 @@ const cases = {
     return read(at, native.march.length, start);
   },
   dynamic: () => read(wasm.dynamic_rupture(1, 3), native.dynamic.length, 3),
+  dip: () => read(wasm.dip_surface(3, 20, 30, 2, 0.5, 50), 482),
   budget: () => read(wasm.owed(100, 15, 20, 150, 0.8), 3),
   tsunami: () => {
     const at = wasm.tsunami(500, 15e3, 1, 10e3, 1500);

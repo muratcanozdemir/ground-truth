@@ -5,6 +5,7 @@ use mech::budget::budget;
 use mech::convect::Convection;
 use mech::creep::Burgers;
 use mech::diffusion::{consolidate, inject, spread};
+use mech::dip;
 use mech::dynamic::rupture;
 use mech::failure::{Slope, Strength, critical};
 use mech::fault::{creeping, cycle};
@@ -141,6 +142,18 @@ fn main() {
             march::along(4, 0.4).into_iter().flatten().collect(),
         ),
         ("dynamic", rupture(1.0, 3.0).slip),
+        ("dip", {
+            let f = dip::Fault {
+                top: 3.0,
+                width: 20.0,
+                dip: 30f64.to_radians(),
+                slip: 2.0,
+                open: 0.5,
+            };
+            (0..241)
+                .flat_map(|i| f.surface(50.0 * (i as f64 / 120.0 - 1.0)))
+                .collect()
+        }),
         ("budget", {
             let b = budget(100.0, 15.0, 20.0, 150.0, 0.8);
             vec![b.slip, b.moment, b.magnitude]
