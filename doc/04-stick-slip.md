@@ -31,7 +31,9 @@ The far end of the spring moves at a constant, very low speed.
 2. **Make $b - a$ negative.** Now friction *rises* with speed, and no spring however soft makes it
    jump.
 3. **Soften the spring.** Slips become rarer and larger.
-4. **Switch to the fault.** The trace barely changes its shape. Minutes become decades.
+4. **Switch to the fault.** The same sawtooth appears, with decades where there were minutes. It
+   fits in fewer cycles: the fault's speed has many more factors of ten to climb in a slip, so each
+   drop in stress is deeper and takes longer to wind up again.
 
 ## Friction is not one number
 

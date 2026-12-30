@@ -5,7 +5,7 @@ export default async function ({ assert, shoot, click, set, read }) {
   await click('button[data-scene="fault"]');
   const years = (await read("interval")) / 3.156e7;
   const fault = await read("events");
-  assert(Math.abs(fault - joint) <= 2 && years > 20 && years < 200, `${fault} slips, ${years} years apart`);
+  assert(fault >= 3 && fault <= joint && years > 20 && years < 200, `${fault} slips, ${years} years apart`);
   await shoot("04-fault");
   await click('button[data-scene="joint"]');
   assert((await read("interval")) === first);
