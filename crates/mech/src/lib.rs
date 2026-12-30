@@ -14,6 +14,7 @@ pub mod fold;
 pub mod march;
 pub mod slider;
 pub mod transfer;
+pub mod trigger;
 pub mod tsunami;
 pub mod waves;
 pub mod wedge;

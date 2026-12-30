@@ -65,6 +65,10 @@ const cases = {
     new Float64Array(wasm.memory.buffer, at, stations.length).set(stations);
     return read(wasm.fit_block(), 4);
   },
+  trigger: () => {
+    const all = read(wasm.pressure_front(5, 0.3, 1e8, 0.5, 8000), 102);
+    return [all[0], all[101]];
+  },
   budget: () => read(wasm.owed(100, 15, 20, 150, 0.8), 3),
   tsunami: () => {
     const at = wasm.tsunami(500, 15e3, 1, 10e3, 1500);

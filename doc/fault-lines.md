@@ -34,7 +34,7 @@ Numbers on the map. A link means the chapter is written.
 | 12 | [Samos and İzmir](12-izmir.md) | Why was Bayraklı hit so hard from far away? |
 | 13 | [The Gediz and Menderes valleys](21-grabens.md) | How does stretching make them? |
 | 14 | [The south-west corner](22-southwest.md) | How does a sinking sea floor give way to stretching land? |
-| 15 | Gediz, Simav, Sındırgı | Faults, fluids or both? |
+| 15 | [Gediz, Simav, Sındırgı](24-inland.md) | Faults, fluids or both? |
 
 After these come Van and Central Anatolia, and then the world: the San Andreas, the Himalaya,
 Japan in 2011, and earthquakes set off by people.
