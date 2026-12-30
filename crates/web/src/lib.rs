@@ -3,6 +3,7 @@
 use std::cell::RefCell;
 
 use mech::beam::{Load, Plate, solve};
+use mech::budget::budget;
 use mech::convect::Convection;
 use mech::creep::Burgers;
 use mech::diffusion::{consolidate, inject, spread};
@@ -405,4 +406,11 @@ pub extern "C" fn march(count: usize, friction: f64) -> *const f64 {
         to.extend(march::map(count, friction));
         to.extend(along.into_iter().flatten());
     })
+}
+
+/// What a quiet fault owes (see `mech::budget`): `[slip m, moment N m, magnitude]`.
+#[unsafe(no_mangle)]
+pub extern "C" fn owed(length: f64, depth: f64, rate: f64, years: f64, locked: f64) -> *const f64 {
+    let b = budget(length, depth, rate, years, locked);
+    answer(|to| to.extend([b.slip, b.moment, b.magnitude]))
 }
