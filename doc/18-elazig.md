@@ -1,6 +1,7 @@
 # Elazığ 2020 and the gaps that remain
 
-The East Anatolian Fault had been strangely quiet through the twentieth century. Then, in January
+Through most of the twentieth century the East Anatolian Fault was far quieter than the North
+Anatolian, though not silent: Bingöl was struck in 1971. Then, in January
 2020, a magnitude 6.7 struck near Sivrice in Elazığ, and in 2023 the great pair followed to the
 south-west. What is left?
 

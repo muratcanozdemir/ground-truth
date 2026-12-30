@@ -1,7 +1,7 @@
 # İsmetpaşa: a fault that creeps
 
-On 1 February 1944 the North Anatolian Fault broke for some 175 km through Bolu and Gerede, in an
-earthquake of magnitude about 7.4. In 1957 a wall was built at the railway station of İsmetpaşa,
+On 1 February 1944 the North Anatolian Fault broke for some 180 km through Bolu and Gerede, in an
+earthquake of magnitude about 7.5 (published estimates run from 7.4 to 7.7). In 1957 a wall was built at the railway station of İsmetpaşa,
 across the fault. In 1969 geologists visiting the old rupture found the wall bent. No earthquake
 had done it. The fault was **creeping**, and it still is: the wall had moved half a metre by 2016,
 and the railway needs straightening now and then.
@@ -38,7 +38,7 @@ and the railway needs straightening now and then.
 <path d="M56.0 90V34" fill="none" stroke="var(--quake)" stroke-width="1.5" />
 <circle cx="56.0" cy="90" r="5" fill="var(--quake)"/>
 <text x="56.0" y="14" text-anchor="middle" font-weight="bold">Earthquake</text>
-<text x="56.0" y="30" text-anchor="middle">magnitude 7.4</text>
+<text x="56.0" y="30" text-anchor="middle">magnitude 7.5</text>
 <path d="M140.5 90V66" fill="none" stroke="var(--calm)" stroke-width="1.5" />
 <circle cx="140.5" cy="90" r="5" fill="var(--calm)"/>
 <text x="140.5" y="46" text-anchor="middle" font-weight="bold">Wall built</text>
@@ -215,7 +215,7 @@ years between earthquakes to fractions of a second within one.
 
 The solver was first set against a problem that earthquake scientists use to test their own codes,
 the Southern California Earthquake Center's BP1. It gives the first earthquake at year 196, then
-one every 76 to 78 years, and a slip speed of 0.40 m/s at 7.5 km, close to what the other codes
+one every 75 to 78 years, and a slip speed of 0.40 m/s at 7.5 km, close to what the other codes
 find (about 195, 78 and 0.35).
 
 The İsmetpaşa settings are another matter. The depth of the strengthening rock, the sizes of

@@ -65,9 +65,9 @@ century old. The written record is two thousand years long.
 <figcaption>Reported deaths. Ancient figures cannot be checked and should be read as 'catastrophe', not as a count.</figcaption>
 </figure>
 
-A 140 km left-lateral fault north of Antakya has been proposed as the source of 1822. The 1872 shock
-probably broke part of the northern end of the Dead Sea Fault. For 115 and 526 the fault is not
-known.
+A 140 km left-lateral fault branching off the Dead Sea Fault has been proposed as the source of 1822. The 1872 shock
+probably broke part of the northern end of the Dead Sea Fault. Trenching suggests 115 may have been on
+the Missyaf segment, in Syria; for 526 the fault is not known.
 
 ## What the record cannot say
 

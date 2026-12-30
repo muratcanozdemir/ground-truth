@@ -54,13 +54,13 @@ squeeze: faults dip steeply, about 60°. The side above the fault slides down.
 <path d="M119 120V92" stroke="var(--fg)" stroke-opacity="0.4"/>
 <circle cx="119" cy="120" r="14" fill="var(--quake)" fill-opacity="0.75"/>
 <text x="119" y="74" text-anchor="middle" font-weight="bold">1653</text>
-<text x="119" y="88" text-anchor="middle">Menderes · 7.5</text>
+<text x="119" y="88" text-anchor="middle">Menderes · 6.7 to 7.5</text>
 <path d="M484 120V144" stroke="var(--fg)" stroke-opacity="0.4"/>
 <circle cx="484" cy="120" r="10" fill="var(--quake)" fill-opacity="0.75"/>
 <text x="484" y="148" text-anchor="middle" font-weight="bold">1899</text>
 <text x="484" y="162" text-anchor="middle">Aydın–Denizli · 6.8</text>
 </svg>
-<figcaption>Two large ones in the southern valley. Magnitudes are estimates.</figcaption>
+<figcaption>Two large ones in the southern valley. Magnitudes are estimates, and for 1653 they differ widely.</figcaption>
 </figure>
 
 The Büyük Menderes graben is about 140 km long and dates from the early Miocene. In 1899 its

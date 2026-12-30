@@ -1,7 +1,7 @@
 # Samos and İzmir: far away, and hit hard
 
-On the afternoon of 30 October 2020 a fault broke under the sea north of Samos. Turkish agencies
-put it at magnitude 6.6, the USGS at 7.0. Some 70 km away, in the İzmir district of Bayraklı,
+On the afternoon of 30 October 2020 a fault broke under the sea north of Samos. Turkey's disaster
+agency put it at magnitude 6.6, the Kandilli Observatory at 6.9 and the USGS at 7.0. Some 70 km away, in the İzmir district of Bayraklı,
 buildings fell. Much nearer, on the coast at Sığacık, the sea came into the town. Two different
 waves did this: one through the ground, one across the water.
 

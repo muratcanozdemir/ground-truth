@@ -8,11 +8,11 @@ still. Every fault in this part of the book is where those motions disagree.
 <script type="module" src="demo/blocks.js"></script>
 
 <figure class="drawing">
-<svg viewBox="0 0 600 166" role="img" aria-label="Bar chart of average GPS speeds relative to Europe: Arabia 19, central Anatolia 20, south Aegean 31, north of the North Anatolian Fault 1 millimetres a year">
+<svg viewBox="0 0 600 166" role="img" aria-label="Bar chart of average GPS speeds relative to Europe: Arabia 17, central Anatolia 20, south Aegean 31, north of the North Anatolian Fault 1 millimetres a year">
 <text x="180" y="23" text-anchor="end" font-weight="bold">Arabia</text>
 <text x="180" y="38" text-anchor="end">south-east of Turkey</text>
-<rect x="190" y="16" width="165" height="20" rx="3" fill="var(--quake)"/>
-<text x="361" y="31" text-anchor="start">about 19 mm a year, north</text>
+<rect x="190" y="16" width="148" height="20" rx="3" fill="var(--quake)"/>
+<text x="344" y="31" text-anchor="start">about 17 mm a year, north</text>
 <text x="180" y="61" text-anchor="end" font-weight="bold">Central Anatolia</text>
 <text x="180" y="76" text-anchor="end"></text>
 <rect x="190" y="54" width="174" height="20" rx="3" fill="var(--calm)"/>
