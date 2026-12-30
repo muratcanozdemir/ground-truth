@@ -1,6 +1,7 @@
 //! Prints a solution from each solver, one number a line, for `scripts/test_wasm.mjs` to hold the wasm build against.
 
 use mech::beam::{Load, Plate, solve};
+use mech::budget::budget;
 use mech::convect::Convection;
 use mech::creep::Burgers;
 use mech::diffusion::{consolidate, inject, spread};
@@ -138,6 +139,10 @@ fn main() {
             "march",
             march::along(4, 0.4).into_iter().flatten().collect(),
         ),
+        ("budget", {
+            let b = budget(100.0, 15.0, 20.0, 150.0, 0.8);
+            vec![b.slip, b.moment, b.magnitude]
+        }),
         ("tsunami", crossing(500.0, 15e3, 1.0, 10e3, 1500.0).shore),
     ];
     for (name, values) in cases {

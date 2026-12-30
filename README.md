@@ -23,6 +23,7 @@ with demos that run in the browser. The solvers are written from scratch in Rust
 | [Antakya: the ground under the city](https://muratcanozdemir.github.io/ground-truth/11-antakya.html) | seven instruments in one city in 2023, and what layers of soft ground can explain |
 | [Samos and İzmir: far away, and hit hard](https://muratcanozdemir.github.io/ground-truth/12-izmir.html) | the soft ground under Bayraklı in 2020, and the wave that came ashore at Sığacık |
 | [1939 to 1999: the march west](https://muratcanozdemir.github.io/ground-truth/13-march.html) | eight North Anatolian earthquakes, and the stress each passed to the next |
+| [The Marmara gap](https://muratcanozdemir.github.io/ground-truth/14-marmara.html) | what the fault south of İstanbul owes, and why a magnitude 6.2 did not pay it |
 
 For understanding, not for design.
 
