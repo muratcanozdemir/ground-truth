@@ -73,8 +73,9 @@ function draw(root) {
     node(svg, "text", { x: x(lon) + place[0], y: y(lat) + place[1], "text-anchor": place[2] }, label);
   }
 
-  // A scale bar: a hundred kilometres, or two.
-  const km = width / ((east - west) * east_ * 111) > 0.8 ? 100 : 200;
+  // A scale bar: a round length, at most a quarter of the width.
+  const span = (east - west) * east_ * 111;
+  const km = [200, 100, 50, 20, 10].find((n) => n <= span / 4) ?? 5;
   const bar = (km / 111) * unit;
   node(svg, "path", { class: "scale", d: `M10 ${height - 12}h${bar}m0 -4v8m${-bar} -8v8` });
   node(svg, "text", { x: 10, y: height - 20 }, `${km} km`);
