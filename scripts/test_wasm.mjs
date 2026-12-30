@@ -1,4 +1,4 @@
-// The wasm build must give the same answer as the native one.
+// The wasm build must give the same answers as the native one.
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
@@ -7,16 +7,36 @@ const root = new URL("..", import.meta.url);
 const bytes = readFileSync(new URL("book/demo/ground_truth.wasm", root));
 const wasm = (await WebAssembly.instantiate(bytes)).instance.exports;
 const args = ["run", "-q", "--locked", "-p", "mech", "--example", "reference"];
-const native = execFileSync("cargo", args, { cwd: root, encoding: "utf8" }).trim().split("\n").map(Number);
+const native = {};
+for (const line of execFileSync("cargo", args, { cwd: root, encoding: "utf8", maxBuffer: 1 << 26 }).trim().split("\n")) {
+  const [name, value] = line.split(" ");
+  (native[name] ??= []).push(Number(value));
+}
 
+// Solve first: it may grow the memory, which detaches earlier views of it.
+const read = (address, length, skip = 0) => new Float64Array(wasm.memory.buffer, address + 8 * skip, length);
 // The inputs of crates/mech/examples/reference.rs.
-const solve = () => wasm.beam(70e9, 0.25, 30e3, 6e3, 7e7, 8, 3, 0.4);
-const at = solve() + 16; // Solve first: it may grow the memory.
-const got = new Float64Array(wasm.memory.buffer, at, native.length);
-const worst = Math.max(...native.map((x, i) => Math.abs(x - got[i]) / Math.max(1, Math.abs(x))));
-assert(worst < 1e-9, `wasm differs from native by ${worst}`);
-
-for (let i = 0; i < 200; i++) solve();
-const began = performance.now();
-for (let i = 0; i < 1000; i++) solve();
-console.log(`wasm matches native (worst ${worst}); ${((performance.now() - began) / 1000).toFixed(3)} ms per solve.`);
+const cases = {
+  beam: () => {
+    const at = wasm.beam(70e9, 0.25, 30e3, 6e3, 7e7, 8, 3, 0.4);
+    return read(at, native.beam.length, 2);
+  },
+  site: () => {
+    const at = wasm.site(10, 120, 20, 250, 1800, 0.05, 800, 2200, 2.3, 10);
+    return read(at, 1);
+  },
+  field: () => {
+    wasm.field_start(0.4, 60, 30, 120, 90);
+    const at = wasm.field_step(300);
+    return read(at, native.field.length, 1);
+  },
+};
+assert.deepEqual(Object.keys(native), Object.keys(cases), "a solver is missing a case");
+for (const [name, run] of Object.entries(cases)) {
+  const got = run();
+  const worst = Math.max(...native[name].map((x, i) => Math.abs(x - got[i]) / Math.max(1, Math.abs(x))));
+  assert(worst < 1e-9, `${name}: wasm differs from native by ${worst}`);
+  const began = performance.now();
+  for (let i = 0; i < 20; i++) run();
+  console.log(`${name}: wasm matches native (worst ${worst}), ${((performance.now() - began) / 20).toFixed(2)} ms.`);
+}

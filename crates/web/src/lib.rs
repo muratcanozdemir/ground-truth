@@ -3,9 +3,20 @@
 use std::cell::RefCell;
 
 use mech::beam::{Load, Plate, solve};
+use mech::waves::{DEEP, Field, Layer, WIDE, amplification, profile};
 
 thread_local! {
     static OUT: RefCell<Vec<f64>> = const { RefCell::new(Vec::new()) };
+    static FIELD: RefCell<Option<Field>> = const { RefCell::new(None) };
+}
+
+/// Replaces what the last call left, and returns the address of the new numbers.
+fn answer(fill: impl FnOnce(&mut Vec<f64>)) -> *const f64 {
+    OUT.with_borrow_mut(|out| {
+        out.clear();
+        fill(out);
+        out.as_ptr()
+    })
 }
 
 /// Solves one plate and returns the address of `[D, α, deflection.., moment.., shear..]`, which
@@ -36,12 +47,77 @@ pub extern "C" fn beam(
             half_width,
         },
     );
-    OUT.with_borrow_mut(|out| {
-        out.clear();
+    answer(|out| {
         out.extend([plate.rigidity(), plate.flexural_length()]);
         out.extend(response.deflection);
         out.extend(response.moment);
         out.extend(response.shear);
-        out.as_ptr()
+    })
+}
+
+/// Two layers of soil on rock, shaken at `frequency`. Returns
+/// `[amplification, spectrum (300 values up to top_frequency).., profile re (101).., im (101)..]`.
+#[unsafe(no_mangle)]
+pub extern "C" fn site(
+    top_thickness: f64,
+    top_speed: f64,
+    thickness: f64,
+    speed: f64,
+    density: f64,
+    damping: f64,
+    rock_speed: f64,
+    rock_density: f64,
+    frequency: f64,
+    top_frequency: f64,
+) -> *const f64 {
+    let soil = |thickness, speed| Layer {
+        thickness,
+        speed,
+        density,
+        damping,
+    };
+    let layers = [soil(top_thickness, top_speed), soil(thickness, speed)];
+    let rock = Layer {
+        thickness: 0.0,
+        speed: rock_speed,
+        density: rock_density,
+        damping: 0.0,
+    };
+    answer(|out| {
+        out.push(amplification(&layers, rock, frequency));
+        out.extend(
+            (1..=300).map(|i| amplification(&layers, rock, top_frequency * i as f64 / 300.0)),
+        );
+        let shape = profile(&layers, rock, frequency, 101);
+        out.extend(shape.iter().map(|c| c.re));
+        out.extend(shape.iter().map(|c| c.im));
+    })
+}
+
+#[unsafe(no_mangle)]
+pub extern "C" fn building(ratio: f64, damping: f64) -> f64 {
+    mech::waves::building(ratio, damping)
+}
+
+/// Starts the 2D wave field afresh. See `mech::waves::Field`.
+#[unsafe(no_mangle)]
+pub extern "C" fn field_start(speed: f64, half_width: f64, depth: f64, x: u32, y: u32) {
+    let source = ((x as usize).min(WIDE - 1), (y as usize).min(DEEP - 1));
+    FIELD.set(Some(Field::new(speed, half_width, depth, source)));
+}
+
+/// Takes `steps` steps and returns `[time, displacement.., largest surface motion..]`.
+#[unsafe(no_mangle)]
+pub extern "C" fn field_step(steps: u32) -> *const f64 {
+    FIELD.with_borrow_mut(|field| {
+        let field = field.get_or_insert_with(|| Field::new(1.0, 1.0, 1.0, (WIDE / 2, DEEP / 2)));
+        for _ in 0..steps {
+            field.step();
+        }
+        answer(|out| {
+            out.push(field.time);
+            out.extend(&field.now);
+            out.extend(&field.shaking);
+        })
     })
 }
