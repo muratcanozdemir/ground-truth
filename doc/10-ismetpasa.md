@@ -6,6 +6,79 @@ across the fault. In 1969 geologists visiting the old rupture found the wall ben
 had done it. The fault was **creeping**, and it still is: the wall had moved half a metre by 2016,
 and the railway needs straightening now and then.
 
+<script type="module" src="demo/map.js"></script>
+
+<div class="demo map-demo" data-bounds="26,38.4,42,42.2" data-since="1939" data-until="1999" data-marks='[[32.62,40.87,"İsmetpaşa","above"],[29.0,41.02,"Istanbul","above"],[32.85,39.93,"Ankara","below"],[39.5,39.75,"Erzincan","below"]]' aria-label="Northern Turkey: the North Anatolian Fault and its large earthquakes from 1939 to 1999">
+<div class="map"></div>
+<p class="key"><span class="dot"></span> magnitude 6 and over, 1939 to 1999 · <span class="dot past"></span> other years · lines: active faults (GEM, CC BY-SA 4.0). Point at or tap anything.</p>
+<p class="said" aria-live="polite"></p>
+</div>
+
+<figure class="drawing">
+<svg viewBox="0 0 580 118" role="img" aria-label="Timeline: earthquake in 1944, wall built 1957, found offset 125 mm in 1969, 276 mm in 1984 and 516 mm in 2016">
+<path d="M30.0 90H563.0" fill="none" stroke="var(--fg)" stroke-width="2" />
+<path d="M30.0 86v8" fill="none" stroke="var(--fg)" stroke-width="1" />
+<text x="30.0" y="110" text-anchor="middle">1940</text>
+<path d="M95.0 86v8" fill="none" stroke="var(--fg)" stroke-width="1" />
+<text x="95.0" y="110" text-anchor="middle">1950</text>
+<path d="M160.0 86v8" fill="none" stroke="var(--fg)" stroke-width="1" />
+<text x="160.0" y="110" text-anchor="middle">1960</text>
+<path d="M225.0 86v8" fill="none" stroke="var(--fg)" stroke-width="1" />
+<text x="225.0" y="110" text-anchor="middle">1970</text>
+<path d="M290.0 86v8" fill="none" stroke="var(--fg)" stroke-width="1" />
+<text x="290.0" y="110" text-anchor="middle">1980</text>
+<path d="M355.0 86v8" fill="none" stroke="var(--fg)" stroke-width="1" />
+<text x="355.0" y="110" text-anchor="middle">1990</text>
+<path d="M420.0 86v8" fill="none" stroke="var(--fg)" stroke-width="1" />
+<text x="420.0" y="110" text-anchor="middle">2000</text>
+<path d="M485.0 86v8" fill="none" stroke="var(--fg)" stroke-width="1" />
+<text x="485.0" y="110" text-anchor="middle">2010</text>
+<path d="M550.0 86v8" fill="none" stroke="var(--fg)" stroke-width="1" />
+<text x="550.0" y="110" text-anchor="middle">2020</text>
+<path d="M56.0 90V34" fill="none" stroke="var(--quake)" stroke-width="1.5" />
+<circle cx="56.0" cy="90" r="5" fill="var(--quake)"/>
+<text x="56.0" y="14" text-anchor="middle" font-weight="bold">Earthquake</text>
+<text x="56.0" y="30" text-anchor="middle">magnitude 7.4</text>
+<path d="M140.5 90V66" fill="none" stroke="var(--calm)" stroke-width="1.5" />
+<circle cx="140.5" cy="90" r="5" fill="var(--calm)"/>
+<text x="140.5" y="46" text-anchor="middle" font-weight="bold">Wall built</text>
+<text x="140.5" y="62" text-anchor="middle">straight</text>
+<path d="M218.5 90V34" fill="none" stroke="var(--calm)" stroke-width="1.5" />
+<circle cx="218.5" cy="90" r="5" fill="var(--calm)"/>
+<text x="218.5" y="14" text-anchor="middle" font-weight="bold">Creep found</text>
+<text x="218.5" y="30" text-anchor="middle">125 mm</text>
+<path d="M316.0 90V66" fill="none" stroke="var(--calm)" stroke-width="1.5" />
+<circle cx="316.0" cy="90" r="5" fill="var(--calm)"/>
+<text x="316.0" y="46" text-anchor="middle" font-weight="bold">Still creeping</text>
+<text x="316.0" y="62" text-anchor="middle">276 mm</text>
+<path d="M524.0 90V34" fill="none" stroke="var(--calm)" stroke-width="1.5" />
+<circle cx="524.0" cy="90" r="5" fill="var(--calm)"/>
+<text x="524.0" y="14" text-anchor="middle" font-weight="bold">Half a metre</text>
+<text x="524.0" y="30" text-anchor="middle">516 mm</text>
+</svg>
+<figcaption>The wall’s record. Offsets along the fault, from Bilham and others (2016).</figcaption>
+</figure>
+
+<figure class="drawing">
+<svg viewBox="0 0 620 162" role="img" aria-label="The wall seen from above: straight in 1957, slightly broken in 1969, broken by half a metre in 2016">
+<path d="M115 20L95 75" fill="none" stroke="var(--fg)" stroke-width="9" />
+<path d="M95 75L75 130" fill="none" stroke="var(--fg)" stroke-width="9" />
+<path d="M20 75h160" fill="none" stroke="var(--quake)" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="100" y="155" text-anchor="middle" font-weight="bold">1957</text>
+<path d="M325 20L305 75" fill="none" stroke="var(--fg)" stroke-width="9" />
+<path d="M296 75L276 130" fill="none" stroke="var(--fg)" stroke-width="9" />
+<path d="M230 75h160" fill="none" stroke="var(--quake)" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="310" y="155" text-anchor="middle" font-weight="bold">1969</text>
+<path d="M535 20L515 75" fill="none" stroke="var(--fg)" stroke-width="9" />
+<path d="M483 75L463 130" fill="none" stroke="var(--fg)" stroke-width="9" />
+<path d="M440 75h160" fill="none" stroke="var(--quake)" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="520" y="155" text-anchor="middle" font-weight="bold">2016</text>
+<path d="M530 58h40m-7 -5l7 5l-7 5" fill="none" stroke="var(--fg)" stroke-width="1" />
+<path d="M470 94h-40m7 -5l-7 5l7 5" fill="none" stroke="var(--fg)" stroke-width="1" />
+</svg>
+<figcaption>The wall from above, with the break exaggerated. The dashed line is the fault.</figcaption>
+</figure>
+
 This chapter takes the fault of chapter 4 and makes it a column of 120 blocks, one above the
 other, that share stress through the rock. It asks why the top of a fault might creep while the
 part below waits for the next earthquake.
@@ -40,6 +113,82 @@ part below waits for the next earthquake.
 Chapter 4's rule was that a block can only jump if friction *falls* with speed, $a - b < 0$. Rock
 that strengthens with speed, $a - b > 0$, resists being hurried, so it can only creep. Laboratory
 work finds this in clay-rich gouge and in loose, shallow material.
+
+<figure class="drawing">
+<svg viewBox="0 0 580 292" role="img" aria-label="Cross-section of the fault: a creeping lid down to 5 km, a locked part from 5 to 14 km, and hot rock below that flows">
+<rect x="60" y="40" width="300" height="50" fill="var(--calm)" fill-opacity="0.35"/>
+<rect x="60" y="90" width="300" height="90" fill="var(--quake)" fill-opacity="0.35"/>
+<rect x="60" y="180" width="300" height="100" fill="var(--water)" fill-opacity="0.22"/>
+<path d="M60 40H360" fill="none" stroke="var(--fg)" stroke-width="2" />
+<path d="M54 40h6" fill="none" stroke="var(--fg)" stroke-width="1" />
+<text x="50" y="44" text-anchor="end">0 km</text>
+<path d="M54 90h6" fill="none" stroke="var(--fg)" stroke-width="1" />
+<text x="50" y="94" text-anchor="end">5 km</text>
+<path d="M54 180h6" fill="none" stroke="var(--fg)" stroke-width="1" />
+<text x="50" y="184" text-anchor="end">14 km</text>
+<path d="M54 280h6" fill="none" stroke="var(--fg)" stroke-width="1" />
+<text x="50" y="284" text-anchor="end">24 km</text>
+<path d="M210 40V280" fill="none" stroke="var(--fg)" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="210" y="30" text-anchor="middle">the fault, seen edge on</text>
+<text x="372" y="58.0" text-anchor="start" font-weight="bold">creeps</text>
+<text x="372" y="74.0" text-anchor="start">friction rises with speed</text>
+<text x="372" y="128.0" text-anchor="start" font-weight="bold">sticks, then jumps</text>
+<text x="372" y="144.0" text-anchor="start">friction falls with speed</text>
+<text x="372" y="225.0" text-anchor="start" font-weight="bold">flows along</text>
+<text x="372" y="241.0" text-anchor="start">hot rock, rises with speed again</text>
+<path d="M205 42.5h10" fill="none" stroke="var(--fg)" stroke-width="1" stroke-opacity="0.5"/>
+<path d="M205 47.5h10" fill="none" stroke="var(--fg)" stroke-width="1" stroke-opacity="0.5"/>
+<path d="M205 52.5h10" fill="none" stroke="var(--fg)" stroke-width="1" stroke-opacity="0.5"/>
+<path d="M205 57.5h10" fill="none" stroke="var(--fg)" stroke-width="1" stroke-opacity="0.5"/>
+<path d="M205 62.5h10" fill="none" stroke="var(--fg)" stroke-width="1" stroke-opacity="0.5"/>
+<path d="M205 67.5h10" fill="none" stroke="var(--fg)" stroke-width="1" stroke-opacity="0.5"/>
+<path d="M205 72.5h10" fill="none" stroke="var(--fg)" stroke-width="1" stroke-opacity="0.5"/>
+<path d="M205 77.5h10" fill="none" stroke="var(--fg)" stroke-width="1" stroke-opacity="0.5"/>
+<path d="M205 82.5h10" fill="none" stroke="var(--fg)" stroke-width="1" stroke-opacity="0.5"/>
+<path d="M205 87.5h10" fill="none" stroke="var(--fg)" stroke-width="1" stroke-opacity="0.5"/>
+<path d="M205 92.5h10" fill="none" stroke="var(--fg)" stroke-width="1" stroke-opacity="0.5"/>
+<path d="M205 97.5h10" fill="none" stroke="var(--fg)" stroke-width="1" stroke-opacity="0.5"/>
+<path d="M205 102.5h10" fill="none" stroke="var(--fg)" stroke-width="1" stroke-opacity="0.5"/>
+<path d="M205 107.5h10" fill="none" stroke="var(--fg)" stroke-width="1" stroke-opacity="0.5"/>
+<path d="M205 112.5h10" fill="none" stroke="var(--fg)" stroke-width="1" stroke-opacity="0.5"/>
+<path d="M205 117.5h10" fill="none" stroke="var(--fg)" stroke-width="1" stroke-opacity="0.5"/>
+<path d="M205 122.5h10" fill="none" stroke="var(--fg)" stroke-width="1" stroke-opacity="0.5"/>
+<path d="M205 127.5h10" fill="none" stroke="var(--fg)" stroke-width="1" stroke-opacity="0.5"/>
+<path d="M205 132.5h10" fill="none" stroke="var(--fg)" stroke-width="1" stroke-opacity="0.5"/>
+<path d="M205 137.5h10" fill="none" stroke="var(--fg)" stroke-width="1" stroke-opacity="0.5"/>
+<path d="M205 142.5h10" fill="none" stroke="var(--fg)" stroke-width="1" stroke-opacity="0.5"/>
+<path d="M205 147.5h10" fill="none" stroke="var(--fg)" stroke-width="1" stroke-opacity="0.5"/>
+<path d="M205 152.5h10" fill="none" stroke="var(--fg)" stroke-width="1" stroke-opacity="0.5"/>
+<path d="M205 157.5h10" fill="none" stroke="var(--fg)" stroke-width="1" stroke-opacity="0.5"/>
+<path d="M205 162.5h10" fill="none" stroke="var(--fg)" stroke-width="1" stroke-opacity="0.5"/>
+<path d="M205 167.5h10" fill="none" stroke="var(--fg)" stroke-width="1" stroke-opacity="0.5"/>
+<path d="M205 172.5h10" fill="none" stroke="var(--fg)" stroke-width="1" stroke-opacity="0.5"/>
+<path d="M205 177.5h10" fill="none" stroke="var(--fg)" stroke-width="1" stroke-opacity="0.5"/>
+<path d="M205 182.5h10" fill="none" stroke="var(--fg)" stroke-width="1" stroke-opacity="0.5"/>
+<path d="M205 187.5h10" fill="none" stroke="var(--fg)" stroke-width="1" stroke-opacity="0.5"/>
+<path d="M205 192.5h10" fill="none" stroke="var(--fg)" stroke-width="1" stroke-opacity="0.5"/>
+<path d="M205 197.5h10" fill="none" stroke="var(--fg)" stroke-width="1" stroke-opacity="0.5"/>
+<path d="M205 202.5h10" fill="none" stroke="var(--fg)" stroke-width="1" stroke-opacity="0.5"/>
+<path d="M205 207.5h10" fill="none" stroke="var(--fg)" stroke-width="1" stroke-opacity="0.5"/>
+<path d="M205 212.5h10" fill="none" stroke="var(--fg)" stroke-width="1" stroke-opacity="0.5"/>
+<path d="M205 217.5h10" fill="none" stroke="var(--fg)" stroke-width="1" stroke-opacity="0.5"/>
+<path d="M205 222.5h10" fill="none" stroke="var(--fg)" stroke-width="1" stroke-opacity="0.5"/>
+<path d="M205 227.5h10" fill="none" stroke="var(--fg)" stroke-width="1" stroke-opacity="0.5"/>
+<path d="M205 232.5h10" fill="none" stroke="var(--fg)" stroke-width="1" stroke-opacity="0.5"/>
+<path d="M205 237.5h10" fill="none" stroke="var(--fg)" stroke-width="1" stroke-opacity="0.5"/>
+<path d="M205 242.5h10" fill="none" stroke="var(--fg)" stroke-width="1" stroke-opacity="0.5"/>
+<path d="M205 247.5h10" fill="none" stroke="var(--fg)" stroke-width="1" stroke-opacity="0.5"/>
+<path d="M205 252.5h10" fill="none" stroke="var(--fg)" stroke-width="1" stroke-opacity="0.5"/>
+<path d="M205 257.5h10" fill="none" stroke="var(--fg)" stroke-width="1" stroke-opacity="0.5"/>
+<path d="M205 262.5h10" fill="none" stroke="var(--fg)" stroke-width="1" stroke-opacity="0.5"/>
+<path d="M205 267.5h10" fill="none" stroke="var(--fg)" stroke-width="1" stroke-opacity="0.5"/>
+<path d="M205 272.5h10" fill="none" stroke="var(--fg)" stroke-width="1" stroke-opacity="0.5"/>
+<path d="M205 277.5h10" fill="none" stroke="var(--fg)" stroke-width="1" stroke-opacity="0.5"/>
+<text x="135" y="250" text-anchor="middle">⊙ towards you</text>
+<text x="285" y="250" text-anchor="middle">⊗ away</text>
+</svg>
+<figcaption>The column the demo computes: 120 patches, each 200 m high.</figcaption>
+</figure>
 
 So let $a - b$ change with depth. In the model it is positive in the top few kilometres, negative
 from there to 14 km, and positive again below, where the rock is hot. The plates move 22 mm a year,

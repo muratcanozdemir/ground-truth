@@ -18,6 +18,7 @@ with demos that run in the browser. The solvers are written from scratch in Rust
 | [Wedges](https://muratcanozdemir.github.io/ground-truth/07-wedges.html) | sand pushed in a box, and the thrust belts of mountains |
 | [Slow flow](https://muratcanozdemir.github.io/ground-truth/08-slow-flow.html) | creeping concrete, and convection in the mantle |
 | [What carries across](https://muratcanozdemir.github.io/ground-truth/09-across-scales.html) | what survives a change of size, and what does not |
+| [Where the ground breaks](https://muratcanozdemir.github.io/ground-truth/fault-lines.html) | a map of Turkey and the Aegean, and the places the Fault lines part visits |
 | [İsmetpaşa: a fault that creeps](https://muratcanozdemir.github.io/ground-truth/10-ismetpasa.html) | a wall bent by the North Anatolian Fault, and the column of patches behind it |
 
 For understanding, not for design.
@@ -44,4 +45,5 @@ python3 -m http.server -d book    # then open http://localhost:8000
 
 ## Licence
 
-Code: [MIT](LICENSE). Book text: [CC BY 4.0](LICENSE-book).
+Code: [MIT](LICENSE). Book text: [CC BY 4.0](LICENSE-book). Map data has [its own terms](doc/map/LICENSE.md);
+the fault traces are CC BY-SA 4.0.
