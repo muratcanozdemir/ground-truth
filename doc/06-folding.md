@@ -66,7 +66,8 @@ roughness was there:
 ```
 
 So the geometry is the same and the history is not. Which of the two a rock does depends on how
-long you watch it, the **Deborah number** again: fast, it breaks or springs back; slowly, it flows.
+long you watch it, which is what the **Deborah number** of chapter 8 measures: fast, it breaks or
+springs back; slowly, it flows.
 
 ## What the model leaves out
 

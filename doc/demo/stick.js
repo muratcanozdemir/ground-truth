@@ -104,7 +104,7 @@ function draw() {
   const pad = Math.max(0.002, (high - low) * 0.1);
   drawPlot(force, [...run.friction], `Spring stress over normal stress, ${low.toFixed(3)} to ${high.toFixed(3)}`, "#3b82c4", low - pad, high + pad);
   const logs = Array.from(run.speed, (v) => Math.log10(Math.max(v / run.drive, 1e-4)));
-  drawPlot(speed, logs, `Sliding speed (each step ×10), fastest ${format(Math.max(...run.speed), "m/s")}`, "#d5622b", -4, Math.max(2, ...logs));
+  drawPlot(speed, logs, `Sliding speed (logarithmic scale), fastest ${format(Math.max(...run.speed), "m/s")}`, "#d5622b", -4, Math.max(2, ...logs));
 }
 
 function update() {

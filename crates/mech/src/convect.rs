@@ -180,7 +180,7 @@ impl Convection {
 mod tests {
     use super::*;
 
-    /// Below the critical Rayleigh number, 27π⁴/4 ≈ 658 for this box's roll or more, the fluid
+    /// Below the critical Rayleigh number, 8π⁴ ≈ 779 for one roll filling this box, the fluid
     /// only conducts.
     #[test]
     fn small_rayleigh_number_conducts() {

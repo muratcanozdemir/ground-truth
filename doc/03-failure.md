@@ -1,6 +1,6 @@
 # Friction and failure
 
-Lean a plank of sand against a wall and take the wall away: a wedge slides off along a tilted
+Hold back a bank of sand with a board and take the board away: a wedge slides off along a tilted
 plane. Stretch the Earth's crust, and it breaks along tilted planes too. One rule, written down for
 soil, fixes the tilt of both.
 
@@ -72,15 +72,16 @@ strength needed. Below 1, it goes.
 <p>
 <label>Height <input type="range" data-name="height" min="0.7" max="3.3" step="0.1" value="1"> <output></output></label>
 <label>Face angle <input type="range" data-name="angle" min="15" max="60" step="0.1" value="26.6"> <output></output></label>
-<label>Cohesion <input type="range" data-name="cohesion" min="3" max="7" step="any" value="3.4771212547"> <output></output></label>
+<label>Cohesion <input type="range" data-name="cohesion" min="2.9" max="7" step="any" value="3.4771212547"> <output></output></label>
 <label>Friction angle <input type="range" data-name="friction" min="10" max="45" step="0.1" value="19.6"> <output></output></label>
 <label>Water, r<sub>u</sub> <input type="range" data-name="water" min="0" max="0.6" step="0.05" value="0"> <output></output></label>
 </p>
 </div>
 
-1. **Raise the height** and change nothing else. The slope fails.
-2. **Remove the cohesion.** The critical circle flattens into a thin skin, and
-   $F = \tan\varphi / \tan\beta$, whatever the height.
+1. **Change the height** and nothing else. This slope starts on the point of sliding: a little
+   lower and it stands, higher and it fails more surely.
+2. **Remove the cohesion,** by sliding it all the way down. The critical circle flattens into
+   a thin skin, and $F = \tan\varphi / \tan\beta$, whatever the height.
 3. **Add water.** Pore pressure carries part of the weight, so less of it presses the surfaces
    together. This is why slopes fail after rain, and it is the subject of chapter 5.
 

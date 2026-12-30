@@ -50,7 +50,7 @@ function draw() {
   const shown = 90;
   const unit = Math.max(0, (width - 2 * MARGIN) / shown);
   const left = frame.wall - 3;
-  const floor = height - 30;
+  const floor = height - 40;
   const colours = ["#8c5a3c", "#e3c27e", "#b4533a", "#efe0b0", "#6d6d74"];
   const grains = frame.grains;
   for (let layer = 0; layer < 5; layer++) {
