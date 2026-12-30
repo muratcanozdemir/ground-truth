@@ -34,3 +34,4 @@
 - [The San Andreas Fault](26-san-andreas.md)
 - [The Himalaya](27-himalaya.md)
 - [The Japan Trench, 2011](28-japan.md)
+- [Earthquakes people set off](29-induced.md)
