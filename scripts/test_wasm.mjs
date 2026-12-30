@@ -47,12 +47,15 @@ const cases = {
     return read(at, native.mantle.length, 4);
   },
   creep: () => read(wasm.creep(8, 1.5, 0.7, 3, 6), native.creep.length),
+  ismetpasa: () => read(wasm.creeping_cycle(5e3, 0.01), native.ismetpasa.length, 3),
 };
 assert.deepEqual(Object.keys(native), Object.keys(cases), "a solver is missing a case");
 for (const [name, run] of Object.entries(cases)) {
   const got = run();
   const worst = Math.max(...native[name].map((x, i) => Math.abs(x - got[i]) / Math.max(1, Math.abs(x))));
-  assert(worst < 1e-9, `${name}: wasm differs from native by ${worst}`);
+  // Thousands of adaptive steps carry the last-digit differences of two maths libraries along.
+  const allowed = name === "ismetpasa" ? 1e-6 : 1e-9;
+  assert(worst < allowed, `${name}: wasm differs from native by ${worst}`);
   const began = performance.now();
   for (let i = 0; i < 5; i++) run();
   console.log(`${name}: wasm matches native (worst ${worst}), ${((performance.now() - began) / 5).toFixed(2)} ms.`);

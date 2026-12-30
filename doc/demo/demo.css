@@ -32,3 +32,5 @@
 .demo canvas.taper { height: 13em; }
 .demo canvas.creep { height: 14em; }
 .demo canvas.convect { height: 22em; }
+.demo canvas.wall { height: 15em; }
+.demo canvas.depth { height: 18em; }

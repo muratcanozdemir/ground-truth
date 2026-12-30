@@ -18,6 +18,7 @@ with demos that run in the browser. The solvers are written from scratch in Rust
 | [Wedges](https://muratcanozdemir.github.io/ground-truth/07-wedges.html) | sand pushed in a box, and the thrust belts of mountains |
 | [Slow flow](https://muratcanozdemir.github.io/ground-truth/08-slow-flow.html) | creeping concrete, and convection in the mantle |
 | [What carries across](https://muratcanozdemir.github.io/ground-truth/09-across-scales.html) | what survives a change of size, and what does not |
+| [İsmetpaşa: a fault that creeps](https://muratcanozdemir.github.io/ground-truth/10-ismetpasa.html) | a wall bent by the North Anatolian Fault, and the column of patches behind it |
 
 For understanding, not for design.
 
