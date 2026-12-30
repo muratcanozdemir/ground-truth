@@ -32,7 +32,7 @@ Numbers on the map. A link means the chapter is written.
 | 10 | [Crete, 365 and 1303](19-crete.md) | Which fault lifted the island by metres? |
 | 11 | [Santorini and Amorgos](20-santorini.md) | How is magma moving told from a fault slipping? |
 | 12 | [Samos and İzmir](12-izmir.md) | Why was Bayraklı hit so hard from far away? |
-| 13 | The Gediz and Menderes valleys | How does stretching make them? |
+| 13 | [The Gediz and Menderes valleys](21-grabens.md) | How does stretching make them? |
 | 14 | The south-west corner | How does a sinking sea floor give way to stretching land? |
 | 15 | Gediz, Simav, Sındırgı | Faults, fluids or both? |
 
