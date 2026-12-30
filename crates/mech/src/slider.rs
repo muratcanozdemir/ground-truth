@@ -46,7 +46,7 @@ impl Slider {
     }
 
     /// The speed at which friction and damping carry the spring's stress.
-    fn speed(&self, stress: f64, psi: f64, guess: f64) -> f64 {
+    pub(crate) fn speed(&self, stress: f64, psi: f64, guess: f64) -> f64 {
         // Newton's method on ln v, in which the problem is nearly straight.
         let scale = ((MU0 + self.b * psi) / self.a).exp() / (2.0 * V0);
         // Without damping the answer is exact, and damping only lowers it.
