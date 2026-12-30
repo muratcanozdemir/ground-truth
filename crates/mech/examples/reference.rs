@@ -1,6 +1,7 @@
 //! Prints a solution from each solver, one number a line, for `scripts/test_wasm.mjs` to hold the wasm build against.
 
 use mech::beam::{Load, Plate, solve};
+use mech::block::{self, Station};
 use mech::budget::budget;
 use mech::convect::Convection;
 use mech::creep::Burgers;
@@ -153,6 +154,21 @@ fn main() {
             (0..241)
                 .flat_map(|i| f.surface(50.0 * (i as f64 / 120.0 - 1.0)))
                 .collect()
+        }),
+        ("block", {
+            let at = |lat, lon, east, north| Station {
+                lat,
+                lon,
+                east,
+                north,
+            };
+            let f = block::fit(&[
+                at(36.0, 28.0, -15.0, -20.0),
+                at(39.0, 33.0, -20.0, 2.0),
+                at(40.0, 30.0, -18.0, -3.0),
+            ]);
+            let [a, b, c] = block::pole(f.turn);
+            vec![f.misfit, a, b, c]
         }),
         ("budget", {
             let b = budget(100.0, 15.0, 20.0, 150.0, 0.8);

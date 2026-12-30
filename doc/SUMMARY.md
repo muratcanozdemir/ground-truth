@@ -28,3 +28,4 @@
 - [Santorini and Amorgos: magma or fault?](20-santorini.md)
 - [The Gediz and Menderes valleys](21-grabens.md)
 - [The south-west corner](22-southwest.md)
+- [All of Anatolia: pushed and pulled](23-anatolia.md)

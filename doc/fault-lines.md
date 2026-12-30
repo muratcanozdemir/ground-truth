@@ -28,7 +28,7 @@ Numbers on the map. A link means the chapter is written.
 | 6 | [Antakya and the Amik basin](11-antakya.md) | Why was the shaking in Hatay so destructive? |
 | 7 | [[The Dead Sea and Cyprus junction](17-dead-sea.md)](17-dead-sea.md) | What does the historical record say about Hatay's faults? |
 | 8 | [Elazığ and the gaps](18-elazig.md) | Which segments were loaded, and which relieved? |
-| 9 | All of Anatolia | How do the pushing and the pulling fit together? |
+| 9 | [All of Anatolia](23-anatolia.md) | How do the pushing and the pulling fit together? |
 | 10 | [Crete, 365 and 1303](19-crete.md) | Which fault lifted the island by metres? |
 | 11 | [Santorini and Amorgos](20-santorini.md) | How is magma moving told from a fault slipping? |
 | 12 | [Samos and İzmir](12-izmir.md) | Why was Bayraklı hit so hard from far away? |
