@@ -21,7 +21,7 @@ Numbers on the map. A link means the chapter is written.
 | | Where | The question |
 |---|---|---|
 | 1 | [İsmetpaşa](10-ismetpasa.md) | Why does one stretch creep while others lock and break? |
-| 2 | Erzincan to İzmit, 1939 to 1999 | Why did large earthquakes move mostly westward? |
+| 2 | [Erzincan to İzmit, 1939 to 1999](13-march.md) | Why did large earthquakes move mostly westward? |
 | 3 | The Marmara Sea | What can be said about the part near Istanbul that has not broken? |
 | 4 | Karlıova and Yedisu | What happens where the two great faults meet? |
 | 5 | Kahramanmaraş, 2023 | How did rupture jump between segments, and why did a second fault break? |

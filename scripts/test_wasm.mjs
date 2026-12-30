@@ -48,6 +48,15 @@ const cases = {
   },
   creep: () => read(wasm.creep(8, 1.5, 0.7, 3, 6), native.creep.length),
   ismetpasa: () => read(wasm.creeping_cycle(5e3, 0.01), native.ismetpasa.length, 3),
+  march: () => {
+    // Skip the header: eight counts and bounds, the paths, then the map.
+    const at = wasm.march(4, 0.4);
+    const head = read(at, 9);
+    let start = 9;
+    for (let q = 0; q < head[8]; q++) start += 2 + 2 * read(at, 2, start)[1];
+    start += 1 + 2 * read(at, 1, start)[0] + head[0] * head[1];
+    return read(at, native.march.length, start);
+  },
   tsunami: () => {
     const at = wasm.tsunami(500, 15e3, 1, 10e3, 1500);
     const [, places] = read(at, 2);
