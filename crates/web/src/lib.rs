@@ -4,6 +4,7 @@ use std::cell::RefCell;
 
 use mech::beam::{Load, Plate, solve};
 use mech::failure::{Slope, Strength, critical, limits};
+use mech::slider::{Slider, run};
 use mech::waves::{DEEP, Field, Layer, WIDE, amplification, profile};
 
 thread_local! {
@@ -150,5 +151,45 @@ pub extern "C" fn slope(
     answer(|to| match found {
         Some(c) => to.extend([c.safety, c.x, c.y, c.radius, c.from, c.to]),
         None => to.extend([0.0; 6]),
+    })
+}
+
+/// Drags a block and returns
+/// `[critical stiffness, events, last interval, last slip, friction (800).., speed (800)..]`.
+/// `ratio` is the spring's stiffness over the critical one.
+#[unsafe(no_mangle)]
+pub extern "C" fn stick(
+    a: f64,
+    b: f64,
+    distance: f64,
+    normal: f64,
+    ratio: f64,
+    drive: f64,
+    damping: f64,
+    duration: f64,
+) -> *const f64 {
+    let mut slider = Slider {
+        a,
+        b,
+        distance,
+        normal,
+        stiffness: 0.0,
+        drive,
+        damping,
+    };
+    let critical = slider.critical_stiffness().abs();
+    slider.stiffness = ratio * critical;
+    let history = run(&slider, duration, 800);
+    let n = history.events.len();
+    let interval = if n > 1 {
+        history.events[n - 1].0 - history.events[n - 2].0
+    } else {
+        0.0
+    };
+    let slip = history.events.last().map_or(0.0, |e| e.1);
+    answer(|to| {
+        to.extend([critical, n as f64, interval, slip]);
+        to.extend(history.friction);
+        to.extend(history.speed);
     })
 }

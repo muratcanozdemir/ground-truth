@@ -20,3 +20,5 @@
 .demo canvas.mohr { height: 14em; }
 .demo canvas.block { height: 13em; }
 .demo canvas.slope { height: 20em; }
+.demo canvas.force, .demo canvas.speed { height: 9em; }
+.demo.stick-demo canvas.sketch { height: 7em; }

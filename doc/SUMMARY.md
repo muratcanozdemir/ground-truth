@@ -5,3 +5,4 @@
 - [Bending on a foundation](01-bending.md)
 - [Waves and resonance](02-waves.md)
 - [Friction and failure](03-failure.md)
+- [Stick-slip](04-stick-slip.md)

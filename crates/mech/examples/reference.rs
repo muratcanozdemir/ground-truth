@@ -2,6 +2,7 @@
 
 use mech::beam::{Load, Plate, solve};
 use mech::failure::{Slope, Strength, critical};
+use mech::slider::{Slider, run};
 use mech::waves::{Field, Layer, amplification};
 
 fn beam() -> Vec<f64> {
@@ -58,12 +59,26 @@ fn slope() -> Vec<f64> {
     vec![found.safety, found.x, found.y, found.radius]
 }
 
+fn stick() -> Vec<f64> {
+    let slider = Slider {
+        a: 0.01,
+        b: 0.015,
+        distance: 1e-5,
+        normal: 5e6,
+        stiffness: 0.5 * 5e6 * (0.015 - 0.01) / 1e-5,
+        drive: 1e-6,
+        damping: 1.25e7,
+    };
+    run(&slider, 1600.0, 800).friction
+}
+
 fn main() {
     let cases = [
         ("beam", beam()),
         ("site", site()),
         ("field", field()),
         ("slope", slope()),
+        ("stick", stick()),
     ];
     for (name, values) in cases {
         for v in values {

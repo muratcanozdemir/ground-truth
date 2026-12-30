@@ -17,7 +17,7 @@ laws. What differs is how it *answers*: its **constitutive law**. The book is di
 | The material... | Chapters |
 |---|---|
 | springs back when unloaded, and can ring | [Bending on a foundation](01-bending.md), [Waves and resonance](02-waves.md) |
-| breaks and slides past a limit | [Friction and failure](03-failure.md) |
+| breaks and slides past a limit | [Friction and failure](03-failure.md), [Stick-slip](04-stick-slip.md) |
 
 ## What it is not
 
