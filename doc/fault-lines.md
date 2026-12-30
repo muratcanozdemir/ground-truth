@@ -26,7 +26,7 @@ Numbers on the map. A link means the chapter is written.
 | 4 | [Karlıova and Yedisu](15-karliova.md) | What happens where the two great faults meet? |
 | 5 | [[Kahramanmaraş, 2023](16-kahramanmaras.md)](16-kahramanmaras.md) | How did rupture jump between segments, and why did a second fault break? |
 | 6 | [Antakya and the Amik basin](11-antakya.md) | Why was the shaking in Hatay so destructive? |
-| 7 | The Dead Sea and Cyprus junction | What does the historical record say about Hatay's faults? |
+| 7 | [[The Dead Sea and Cyprus junction](17-dead-sea.md)](17-dead-sea.md) | What does the historical record say about Hatay's faults? |
 | 8 | Elazığ and the gaps | Which segments were loaded, and which relieved? |
 | 9 | All of Anatolia | How do the pushing and the pulling fit together? |
 | 10 | Crete, 365 and 1303 | Which fault lifted the island by metres? |

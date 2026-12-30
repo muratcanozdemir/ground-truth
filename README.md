@@ -26,6 +26,7 @@ with demos that run in the browser. The solvers are written from scratch in Rust
 | [The Marmara gap](https://muratcanozdemir.github.io/ground-truth/14-marmara.html) | what the fault south of İstanbul owes, and why a magnitude 6.2 did not pay it |
 | [Karlıova and Yedisu: where the faults meet](https://muratcanozdemir.github.io/ground-truth/15-karliova.html) | the corner where Turkey's two great faults meet, and a gap whose history is disputed |
 | [6 February 2023: two great earthquakes](https://muratcanozdemir.github.io/ground-truth/16-kahramanmaras.html) | how the East Anatolian rupture outran its own shear waves, and why the second quake is harder to explain |
+| [The Dead Sea and Cyprus junction](https://muratcanozdemir.github.io/ground-truth/17-dead-sea.html) | two thousand years of written earthquakes around Antakya, and the stretches that have been silent |
 
 For understanding, not for design.
 
