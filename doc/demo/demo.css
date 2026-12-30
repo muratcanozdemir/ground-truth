@@ -28,3 +28,5 @@
 .demo canvas.layer { height: 15em; }
 .demo canvas.choice { height: 10em; }
 .demo .warning { color: #d1495b; font-weight: bold; }
+.demo canvas.sand { height: 13em; }
+.demo canvas.taper { height: 13em; }

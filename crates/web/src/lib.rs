@@ -8,10 +8,12 @@ use mech::failure::{Slope, Strength, critical, limits};
 use mech::fold;
 use mech::slider::{Slider, run};
 use mech::waves::{DEEP, Field, Layer, WIDE, amplification, profile};
+use mech::wedge::{PUSH, Sandbox, Wedge, surface_slope};
 
 thread_local! {
     static OUT: RefCell<Vec<f64>> = const { RefCell::new(Vec::new()) };
     static FIELD: RefCell<Option<Field>> = const { RefCell::new(None) };
+    static SAND: RefCell<Option<Sandbox>> = const { RefCell::new(None) };
 }
 
 /// Replaces what the last call left, and returns the address of the new numbers.
@@ -246,4 +248,50 @@ pub extern "C" fn wrinkled(ratio: f64, sides: f64, strain: f64) -> *const f64 {
 #[unsafe(no_mangle)]
 pub extern "C" fn fold_growth(ratio: f64, sides: f64, k: f64) -> f64 {
     fold::growth(ratio, sides, k)
+}
+
+/// The critical surface slope of a wedge, radians. See `mech::wedge`.
+#[unsafe(no_mangle)]
+pub extern "C" fn taper(
+    friction: f64,
+    base_friction: f64,
+    pore: f64,
+    base_pore: f64,
+    cover: f64,
+    dip: f64,
+) -> f64 {
+    surface_slope(
+        Wedge {
+            friction,
+            base_friction,
+            pore,
+            base_pore,
+            cover,
+        },
+        dip,
+    )
+}
+
+/// Fills a box with sand, on a base of friction coefficient `base_friction`.
+#[unsafe(no_mangle)]
+pub extern "C" fn sand_start(base_friction: f64) {
+    SAND.set(Some(Sandbox::new(160, 8, 0.5, base_friction)));
+}
+
+/// Pushes the wall for `steps` steps and returns
+/// `[how far it has gone, grains, (x, y, radius, layer)..]`.
+#[unsafe(no_mangle)]
+pub extern "C" fn sand_step(steps: u32) -> *const f64 {
+    SAND.with_borrow_mut(|sand| {
+        let sand = sand.get_or_insert_with(|| Sandbox::new(160, 8, 0.5, 0.4));
+        for _ in 0..steps {
+            sand.step(PUSH);
+        }
+        answer(|to| {
+            to.extend([sand.wall, sand.grains.len() as f64]);
+            for g in &sand.grains {
+                to.extend([g.x, g.y, g.radius, f64::from(g.layer)]);
+            }
+        })
+    })
 }
