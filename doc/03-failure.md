@@ -98,7 +98,7 @@ between neighbouring slices are level:
 
 Friction grows with the weight pressing down, so it keeps pace with a bigger slope. Cohesion does
 not. Only the group $c/\gamma H$ enters, and as $H$ grows it vanishes. A vertical face of clay can
-stand a few metres high; no mountain has one that is a kilometre of anything weak. This is the
+stand a few metres high; nothing so weak makes a cliff a kilometre high. This is the
 lesson of chapter 1 again: **strength does not grow with size**.
 
 ## What the model leaves out
