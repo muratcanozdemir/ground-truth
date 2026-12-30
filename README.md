@@ -29,6 +29,7 @@ with demos that run in the browser. The solvers are written from scratch in Rust
 | [The Dead Sea and Cyprus junction](https://muratcanozdemir.github.io/ground-truth/17-dead-sea.html) | two thousand years of written earthquakes around Antakya, and the stretches that have been silent |
 | [Elazığ 2020 and the gaps that remain](https://muratcanozdemir.github.io/ground-truth/18-elazig.html) | which stretches of the East Anatolian Fault the 2020 and 2023 earthquakes loaded |
 | [Crete, 365 and 1303: which fault lifted an island?](https://muratcanozdemir.github.io/ground-truth/19-crete.html) | nine metres of uplift, three candidate faults, and what each would do to the surface |
+| [Santorini and Amorgos: magma or fault?](https://muratcanozdemir.github.io/ground-truth/20-santorini.html) | what a dike and a normal fault each do to the surface, and why 2025 was not 1956 |
 
 For understanding, not for design.
 

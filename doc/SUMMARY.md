@@ -25,3 +25,4 @@
 - [The Dead Sea and Cyprus junction](17-dead-sea.md)
 - [Elazığ 2020 and the gaps that remain](18-elazig.md)
 - [Crete, 365 and 1303: which fault lifted an island?](19-crete.md)
+- [Santorini and Amorgos: magma or fault?](20-santorini.md)
