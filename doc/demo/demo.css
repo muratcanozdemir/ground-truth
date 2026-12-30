@@ -34,3 +34,24 @@
 .demo canvas.convect { height: 22em; }
 .demo canvas.wall { height: 15em; }
 .demo canvas.depth { height: 18em; }
+/* Maps and drawings. The two hues hold on light and dark pages alike. */
+.map-demo, figure.drawing { --quake: #f47230; --water: #257de0; --calm: #00a888; }
+.map-demo svg, figure.drawing svg { display: block; width: 100%; height: auto; }
+.map-demo text, figure.drawing text { fill: var(--fg); font-size: 12px; font-family: sans-serif; }
+.map-demo text { paint-order: stroke; stroke: var(--bg); stroke-width: 3px; }
+.map-demo .sea { fill: var(--water); fill-opacity: 0.12; }
+.map-demo .land { fill: var(--bg); stroke: var(--fg); stroke-opacity: 0.4; stroke-width: 0.7; }
+.map-demo .fault { fill: none; stroke: var(--fg); stroke-opacity: 0.45; stroke-width: 0.9; }
+.map-demo .hit { fill: none; stroke: transparent; stroke-width: 7; }
+.map-demo .hit:hover { stroke: var(--water); stroke-opacity: 0.5; }
+.map-demo .quake { fill: var(--fg); fill-opacity: 0.18; stroke: var(--bg); }
+.map-demo .quake.on { fill: var(--quake); fill-opacity: 0.75; stroke: var(--bg); stroke-width: 1.5; }
+.map-demo .quake:hover, .map-demo .quake:focus { fill-opacity: 1; stroke: var(--fg); outline: none; }
+.map-demo .mark { fill: var(--fg); stroke: var(--bg); stroke-width: 1.5; }
+.map-demo .scale { fill: none; stroke: var(--fg); stroke-width: 2; }
+.map-demo .key, .map-demo .said { font-size: 0.85em; margin: 0.4em 0 0; }
+.map-demo .said { min-height: 1.5em; }
+.map-demo .dot { display: inline-block; width: 0.8em; height: 0.8em; border-radius: 50%; background: var(--quake); }
+.map-demo .dot.past { background: var(--fg); opacity: 0.25; }
+figure.drawing { margin: 1em 0; }
+figure.drawing figcaption { font-size: 0.85em; margin-top: 0.4em; }
