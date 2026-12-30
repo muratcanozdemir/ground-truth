@@ -7,6 +7,7 @@ use mech::diffusion::{consolidate, inject, spread};
 use mech::failure::{Slope, Strength, critical};
 use mech::fault::{creeping, cycle};
 use mech::fold::fold;
+use mech::march;
 use mech::slider::{Slider, run};
 use mech::tsunami::crossing;
 use mech::waves::{Field, Layer, amplification};
@@ -133,6 +134,10 @@ fn main() {
         ("mantle", mantle()),
         ("creep", concrete()),
         ("ismetpasa", ismetpasa()),
+        (
+            "march",
+            march::along(4, 0.4).into_iter().flatten().collect(),
+        ),
         ("tsunami", crossing(500.0, 15e3, 1.0, 10e3, 1500.0).shore),
     ];
     for (name, values) in cases {

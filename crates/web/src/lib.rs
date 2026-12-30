@@ -9,6 +9,7 @@ use mech::diffusion::{consolidate, inject, spread};
 use mech::failure::{Slope, Strength, critical, limits};
 use mech::fault::{creeping, cycle};
 use mech::fold;
+use mech::march;
 use mech::slider::{Slider, run};
 use mech::tsunami::crossing;
 use mech::waves::{DEEP, Field, Layer, WIDE, amplification, profile};
@@ -374,5 +375,34 @@ pub extern "C" fn tsunami(deep: f64, shelf: f64, drop: f64, width: f64, until: f
         to.extend(c.depth);
         to.extend(c.shore);
         to.extend(c.frames);
+    })
+}
+
+/// The North Anatolian sequence after its first `count` earthquakes (see `mech::march`):
+/// `[columns, rows, places along, stress on the next stretch (or NaN), west, east, south, north,
+/// quakes, (year, points, (lon, lat)..).., fault points, (lon, lat).., map..,
+/// (km, stress, broken)..]`.
+#[unsafe(no_mangle)]
+pub extern "C" fn march(count: usize, friction: f64) -> *const f64 {
+    let count = count.min(march::QUAKES.len());
+    let along = march::along(count, friction);
+    let next = if (1..march::QUAKES.len()).contains(&count) {
+        march::on_next(count, friction)
+    } else {
+        f64::NAN
+    };
+    answer(|to| {
+        to.extend([march::COLUMNS, march::ROWS, along.len()].map(|n| n as f64));
+        to.push(next);
+        to.extend(march::BOUNDS);
+        to.push(march::QUAKES.len() as f64);
+        for q in &march::QUAKES {
+            to.extend([q.year, q.path.len() as f64]);
+            to.extend(q.path.iter().flatten());
+        }
+        to.push(march::FAULT.len() as f64);
+        to.extend(march::FAULT.iter().flatten());
+        to.extend(march::map(count, friction));
+        to.extend(along.into_iter().flatten());
     })
 }
