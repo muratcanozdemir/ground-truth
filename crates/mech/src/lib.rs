@@ -8,5 +8,6 @@ pub mod failure;
 pub mod fault;
 pub mod fold;
 pub mod slider;
+pub mod tsunami;
 pub mod waves;
 pub mod wedge;

@@ -7,7 +7,7 @@ what the ground under the city had to do with it, using the layered ground of
 
 <link rel="stylesheet" href="demo/demo.css">
 <script type="module" src="demo/map.js"></script>
-<script type="module" src="demo/antakya.js"></script>
+<script type="module" src="demo/site.js"></script>
 
 <div class="demo map-demo" data-bounds="34.6,35.6,39.4,38.6" data-since="2023" data-until="2023" data-marks='[[36.16,36.2,"Antakya","left"],[37.38,37.07,"Gaziantep","right"],[36.93,37.58,"Kahramanmaraş","above"],[37.04,37.23,"the break began","right"]]' aria-label="South-east Turkey: faults and the large earthquakes of 2023">
 <div class="map"></div>
@@ -102,7 +102,7 @@ $$f_0 = \frac{V}{4H}$$
 A building has its own frequency too, very roughly $10/N$ Hz for $N$ storeys. When the two meet,
 the building is driven where the ground is loudest.
 
-<div class="demo antakya-demo">
+<div class="demo site-demo" data-peaks="2.4,5.3">
 <canvas class="plot spectrum" role="img" aria-label="Ground amplification against frequency, with the building's frequency marked"></canvas>
 <dl class="numbers"></dl>
 <p>

@@ -1,13 +1,16 @@
-// Fault lines: two layers of soft ground on rock under a building, at Antakya. The waves are
-// chapter 2's (crates/mech/src/waves.rs).
+// Fault lines: soft ground on rock under a building. The waves are chapter 2's
+// (crates/mech/src/waves.rs). A `.site-demo` element says what was measured there:
+//   data-peaks="2.4,5.3": frequencies the site was found to ring at, Hz
+//   data-band="0.67,1.25": a range of frequencies found amplified, Hz
 import { MARGIN, array, context, readouts, redraw, wasm } from "./common.js";
 
-const root = document.querySelector(".antakya-demo");
+const root = document.querySelector(".site-demo");
 const knob = Object.fromEntries([...root.querySelectorAll("input[data-name]")].map((i) => [i.dataset.name, i]));
 const plot = root.querySelector("canvas");
 const TOP = 12; // Hz
 const N = 300;
-const PEAKS = [2.4, 5.3]; // HVSR at station 3126, Hz
+const PEAKS = root.dataset.peaks?.split(",").map(Number) ?? [];
+const BAND = root.dataset.band?.split(",").map(Number);
 let spectrum, ringing, at, building;
 
 function solve() {
@@ -30,6 +33,10 @@ function draw() {
   const top = Math.max(...spectrum, 1);
   const x = (f) => MARGIN + (f / TOP) * (width - 2 * MARGIN);
   const y = (v) => height - 20 - (v / top) * (height - 40);
+  if (BAND) {
+    g.fillStyle = "rgba(0, 168, 136, 0.18)";
+    g.fillRect(x(BAND[0]), 18, x(BAND[1]) - x(BAND[0]), height - 38);
+  }
   g.strokeStyle = "#257de0";
   g.lineWidth = 2;
   g.beginPath();

@@ -8,6 +8,7 @@ use mech::failure::{Slope, Strength, critical};
 use mech::fault::{creeping, cycle};
 use mech::fold::fold;
 use mech::slider::{Slider, run};
+use mech::tsunami::crossing;
 use mech::waves::{Field, Layer, amplification};
 use mech::wedge::{PUSH, Sandbox};
 
@@ -132,6 +133,7 @@ fn main() {
         ("mantle", mantle()),
         ("creep", concrete()),
         ("ismetpasa", ismetpasa()),
+        ("tsunami", crossing(500.0, 15e3, 1.0, 10e3, 1500.0).shore),
     ];
     for (name, values) in cases {
         for v in values {
